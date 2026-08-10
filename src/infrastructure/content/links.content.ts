@@ -48,18 +48,18 @@ export const linksBoard: LinksBoard = {
       href: sameUrlInEveryLocale('https://github.com/caloja1014'),
       published: true,
     },
-    {
-      id: profileLinkId('strava'),
-      kind: 'strava',
-      label: { 'en-US': 'Strava', 'es-ES': 'Strava' },
-      description: {
-        'en-US': 'The running. It accounts for most of the hours outside work.',
-        'es-ES': 'Las carreras. Ocupan casi todas las horas fuera del trabajo.',
-      },
-      handle: null,
-      href: sameUrlInEveryLocale('https://strava.app.link/KEHZUCww2Ub'),
-      published: true,
-    },
+    // {
+    //   id: profileLinkId('strava'),
+    //   kind: 'strava',
+    //   label: { 'en-US': 'Strava', 'es-ES': 'Strava' },
+    //   description: {
+    //     'en-US': 'The running. It accounts for most of the hours outside work.',
+    //     'es-ES': 'Las carreras. Ocupan casi todas las horas fuera del trabajo.',
+    //   },
+    //   handle: null,
+    //   href: sameUrlInEveryLocale('https://strava.app.link/KEHZUCww2Ub'),
+    //   published: true,
+    // },
     {
       id: profileLinkId('email'),
       kind: 'email',
