@@ -4,8 +4,8 @@ import TitlePage from "@/components/TitlePage";
 import SocialIcon from "@/components/SocialIcon";
 import { AiFillGithub, AiOutlineTwitter, AiFillLinkedin } from "react-icons/ai";
 import { HiMail } from "react-icons/hi";
-import { useTranslation } from 'next-i18next'
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { useTranslation } from 'next-i18next/pages'
+import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 import styles from "@/styles/Home.module.css";
 
 const contactLinks = [

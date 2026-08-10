@@ -1,8 +1,8 @@
 import Head from 'next/head'
 import Image from 'next/image'
 import Link from 'next/link';
-import { useTranslation } from 'next-i18next'
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
+import { useTranslation } from 'next-i18next/pages'
+import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
 
 import styles from '@/styles/Home.module.css'
 import NavLogo from '../public/images/logo_nav.png';

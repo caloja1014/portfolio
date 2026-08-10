@@ -9,8 +9,8 @@ import WidsImg from "../public/images/projects/wids.png";
 import ProjectContainer from "@/components/ProjectContainer";
 
 import styles from "@/styles/Home.module.css";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
-import { useTranslation } from 'next-i18next'
+import { serverSideTranslations } from "next-i18next/pages/serverSideTranslations";
+import { useTranslation } from 'next-i18next/pages'
 
 const projectList = [
   {

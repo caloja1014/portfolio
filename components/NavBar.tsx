@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/router";
 
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslation } from 'next-i18next'
+import { useTranslation } from 'next-i18next/pages'
 
 import { AiOutlineClose, AiOutlineMenu } from "react-icons/ai";
 
 import NavLogo from "../public/images/logo_nav.png";
-import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 
 const navItems = [
   {
@@ -44,20 +43,15 @@ const NavBar = () => {
     new Array(navItems.length).fill(false)
   );
   const { t } = useTranslation('common')
-  const [currentLink, setCurrentLink] = useState(0);
   const handleNav = () => {
     setNav(!nav);
   };
   const router = useRouter();
   const { locale } = router;
-  useEffect(() => {
-    const newCurrentLink = navItems.findIndex(
-      (item) => item.link === router.pathname
-    );
-    if (currentLink !== newCurrentLink && newCurrentLink !== -1) {
-      setCurrentLink(newCurrentLink);
-    }
-  }, [router.pathname]);
+  // Derived from the current route rather than synced into state via an effect.
+  const currentLink = navItems.findIndex(
+    (item) => item.link === router.pathname
+  );
 
   const handleLocaleChange = (event: { target: { value: any } }) => {
     const value = event.target.value;
@@ -109,7 +103,6 @@ const NavBar = () => {
                   }
                   : () => { }
               }
-              onClick={() => setCurrentLink(index)}
               key={index}
               className={`${!item.active ? "hidden" : ""
                 } mr-8 text-xl font-semibold ${isHoveredList[index] || currentLink === index
@@ -174,7 +167,6 @@ const NavBar = () => {
                   <Link
                     key={index}
                     href={item.link}
-                    onClick={() => setCurrentLink(index)}
                     className={`${!item.active ? "hidden" : ""
                       } mr-8 text-3xl font-semibold mb-8
                     ${isHoveredList[index] || currentLink === index
@@ -217,10 +209,3 @@ const NavBar = () => {
   );
 };
 export default NavBar;
-export async function getStaticProps({ locale }: { locale: string }) {
-  return {
-    props: {
-      ...(await serverSideTranslations(locale, ["common"])),
-    },
-  };
-}
