@@ -32,3 +32,8 @@ export function resolveUrl(url: LocalizedUrl, locale: Locale): string {
 export function sameInEveryLocale(value: string): LocalizedText {
   return { 'en-US': value, 'es-ES': value }
 }
+
+/** Most destinations are one URL for every locale; a resume PDF is not. */
+export function sameUrlInEveryLocale(url: string): LocalizedUrl {
+  return { 'en-US': url, 'es-ES': url }
+}

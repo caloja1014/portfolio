@@ -20,6 +20,10 @@ Two deliberate departures from the design file:
   04 track · 05 contact`, but the body numbers contact as phase 06. Nav entries
   are now derived from each section's `phase`, and `stack` joins the nav, so the
   sequence runs 02–06 with no gap and the two can no longer disagree.
+- **A `/links` page.** Not in the design file — added afterwards, mirroring
+  [linktr.ee/caloja.dev](https://linktr.ee/caloja.dev) as blueprint rows. It is
+  a route of its own rather than a phase of the home document, so the home page
+  is unchanged and its phases still run 00–06.
 - **Responsive behaviour.** The design is a fixed desktop composition. The rail,
   gutters and vertical beat are tokens that shrink at `md`, headline sizes are
   fluid `clamp()` steps, multi-column grids collapse, and the header nav becomes
@@ -58,6 +62,15 @@ protects; it is carried over from the design's `object-position`.
   it is filtered out by the mapper and appears in neither the rendered footer
   nor the page's JSON payload. Email is the only contact channel published;
   both "Book a call" buttons point at it. Flip the flag to bring it back.
+- The links board in `links.content.ts` carries LinkedIn, GitHub, Strava, email
+  and the resume. The Linktree's own "Portfolio" entry is left out — the home
+  page is that destination. **Instagram is on the Linktree but its URL could
+  not be read off the page**; add it as one more entry once you have the
+  handle.
+- Nothing on the home page links to `/links`, by request. The page is reachable
+  by URL and carries its own canonical and `hreflang` tags, but it has no
+  inbound link, so search engines will not discover it on their own. Adding one
+  is a single entry in the contact footer if you ever want it crawled.
 - The Spanish copy is a first pass written during the import. The English is
   the design's own wording.
 - The footer year comes from `new Date().getFullYear()` at build time.

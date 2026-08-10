@@ -17,9 +17,16 @@ export interface CommunitySectionProps {
 }
 
 export function CommunitySection({ section, community, ui }: CommunitySectionProps) {
+  const kickerId = `${section.id}-kicker`
+
   return (
-    <PageSection id={section.id}>
-      <Kicker phaseWord={ui.phaseLabel} phase={section.phase} label={section.kicker} />
+    <PageSection id={section.id} labelledBy={kickerId}>
+      <Kicker
+        id={kickerId}
+        phaseWord={ui.phaseLabel}
+        phase={section.phase}
+        label={section.kicker}
+      />
 
       <Plate
         className="mt-7"

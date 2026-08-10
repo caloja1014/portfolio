@@ -7,9 +7,9 @@ import type { Section } from '../../domain/entities/section'
 import type { UiCopy } from '../../domain/entities/site'
 import type { StackGroup } from '../../domain/entities/stack'
 import type { Milestone } from '../../domain/entities/trajectory'
-import type { Capability, Project, ProjectStatus, Tag } from '../../domain/entities/work'
+import type { Capability, Project, Tag } from '../../domain/entities/work'
 import { compareByRecency } from '../../domain/shared/date-range'
-import { LOCALES, type Locale } from '../../domain/shared/locale'
+import type { Locale } from '../../domain/shared/locale'
 import { resolveProse, resolveText, resolveUrl } from '../../domain/shared/localized'
 import type {
   CapabilityView,
@@ -28,17 +28,9 @@ import type {
   StackGroupView,
   StatView,
   TagView,
-  UiCopyView,
 } from '../dto/portfolio-view'
 import { formatDateRange } from '../services/date-range-formatter'
-
-const PROJECT_STATUSES: readonly ProjectStatus[] = [
-  'live',
-  'delivered',
-  'shipped',
-  'ongoing',
-  'archived',
-]
+import { mapUiCopy } from './ui-mapper'
 
 function formatPhase(phase: number): string {
   return phase.toString().padStart(2, '0')
@@ -193,31 +185,6 @@ function mapSection(section: Section, locale: Locale): SectionView {
     phase: formatPhase(section.phase),
     kicker: resolveText(section.kicker, locale),
     navLabel: section.navLabel === null ? null : resolveText(section.navLabel, locale),
-  }
-}
-
-function mapUiCopy(ui: UiCopy, locale: Locale): UiCopyView {
-  const projectStatus = Object.fromEntries(
-    PROJECT_STATUSES.map((status) => [status, resolveText(ui.projectStatus[status], locale)]),
-  ) as Record<ProjectStatus, string>
-
-  return {
-    bookCall: resolveText(ui.bookCall, locale),
-    downloadResume: resolveText(ui.downloadResume, locale),
-    statusPrefix: resolveText(ui.statusPrefix, locale),
-    present: resolveText(ui.present, locale),
-    openMenu: resolveText(ui.openMenu, locale),
-    closeMenu: resolveText(ui.closeMenu, locale),
-    menuTitle: resolveText(ui.menuTitle, locale),
-    localeGroupLabel: resolveText(ui.localeGroupLabel, locale),
-    skipToContent: resolveText(ui.skipToContent, locale),
-    phaseLabel: resolveText(ui.phaseLabel, locale),
-    projectStatus,
-    locales: LOCALES.map((candidate) => ({
-      locale: candidate,
-      code: ui.localeCode[candidate],
-      name: ui.localeName[candidate],
-    })),
   }
 }
 

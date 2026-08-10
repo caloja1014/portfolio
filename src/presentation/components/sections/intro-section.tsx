@@ -19,10 +19,21 @@ export interface IntroSectionProps {
 }
 
 export function IntroSection({ section, profile, ui, bookCallHref }: IntroSectionProps) {
+  const kickerId = `${section.id}-kicker`
+
   return (
     <>
-      <PageSection id={section.id} className="pt-[calc(var(--section-y)+22px)]">
-        <Kicker phaseWord={ui.phaseLabel} phase={section.phase} label={section.kicker} />
+      <PageSection
+        id={section.id}
+        labelledBy={kickerId}
+        className="pt-[calc(var(--section-y)+22px)]"
+      >
+        <Kicker
+          id={kickerId}
+          phaseWord={ui.phaseLabel}
+          phase={section.phase}
+          label={section.kicker}
+        />
 
         {/* `[text-wrap:pretty]` rather than `text-pretty` — the utility
             arrived in Tailwind 3.4 and this project is on 3.2. */}

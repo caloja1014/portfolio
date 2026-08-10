@@ -113,6 +113,17 @@ export interface StackGroupView {
   readonly entries: readonly string[]
 }
 
+export interface ProfileLinkView {
+  readonly id: string
+  readonly kind: string
+  readonly label: string
+  readonly description: string | null
+  readonly handle: string | null
+  readonly href: string
+  /** Leaves the site, so it opens in a new tab and gets `rel="noreferrer"`. */
+  readonly external: boolean
+}
+
 export interface ContactChannelView {
   readonly id: string
   readonly kind: string
@@ -161,6 +172,7 @@ export interface UiCopyView {
   readonly localeGroupLabel: string
   readonly skipToContent: string
   readonly phaseLabel: string
+  readonly backToPortfolio: string
   readonly projectStatus: Readonly<Record<ProjectStatus, string>>
   readonly locales: readonly LocaleOptionView[]
 }

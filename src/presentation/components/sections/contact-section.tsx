@@ -24,9 +24,20 @@ export function ContactSection({
 }: ContactSectionProps) {
   const secondary = contact.channels.filter((channel) => !channel.primary)
 
+  const kickerId = `${section.id}-kicker`
+
   return (
-    <PageSection id={section.id} className="pb-[calc(var(--section-y)+22px)]">
-      <Kicker phaseWord={ui.phaseLabel} phase={section.phase} label={section.kicker} />
+    <PageSection
+      id={section.id}
+      labelledBy={kickerId}
+      className="pb-[calc(var(--section-y)+22px)]"
+    >
+      <Kicker
+        id={kickerId}
+        phaseWord={ui.phaseLabel}
+        phase={section.phase}
+        label={section.kicker}
+      />
 
       <h2 className="mt-6 max-w-[20ch] text-title">{contact.headline}</h2>
       <p className="mt-4 max-w-narrow text-[1.0625rem] leading-[1.6]">{contact.body}</p>

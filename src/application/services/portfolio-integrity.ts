@@ -61,4 +61,14 @@ export function assertPortfolioIntegrity(portfolio: Portfolio): void {
   if (repeatedProjects.length > 0) {
     throw new ContentIntegrityError(`duplicate project ids: ${repeatedProjects.join(', ')}`)
   }
+
+  // `/links` is a page of its own, so an empty board is a page of nothing.
+  if (!portfolio.links.items.some((link) => link.published)) {
+    throw new ContentIntegrityError('the links board has no published links')
+  }
+
+  const repeatedLinks = duplicates(portfolio.links.items.map((link) => link.id))
+  if (repeatedLinks.length > 0) {
+    throw new ContentIntegrityError(`duplicate link ids: ${repeatedLinks.join(', ')}`)
+  }
 }

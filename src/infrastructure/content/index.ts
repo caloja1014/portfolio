@@ -2,6 +2,7 @@ import type { Portfolio } from '../../domain/entities/portfolio'
 import { capabilities } from './capabilities.content'
 import { community } from './community.content'
 import { contact } from './contact.content'
+import { linksBoard } from './links.content'
 import { profile } from './profile.content'
 import { projects } from './projects.content'
 import { sections } from './sections.content'
@@ -23,5 +24,6 @@ export const portfolioContent: Portfolio = {
   community,
   milestones,
   stack,
+  links: linksBoard,
   contact,
 }

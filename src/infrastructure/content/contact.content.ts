@@ -2,7 +2,9 @@ import type { ContactInvitation } from '../../domain/entities/contact'
 import { contactChannelId } from '../../domain/shared/identifier'
 import { profile } from './profile.content'
 
-const EMAIL = 'contact@caloja.dev'
+/** Shared with the links board so one address cannot drift from the other. */
+export const EMAIL = 'contact@caloja.dev'
+
 const PHONE = '+593 99 035 8359'
 
 /** Resolved when the site is built, so the footer never goes stale. */

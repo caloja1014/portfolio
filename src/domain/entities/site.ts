@@ -25,6 +25,7 @@ export interface UiCopy {
   readonly localeGroupLabel: LocalizedText
   readonly skipToContent: LocalizedText
   readonly phaseLabel: LocalizedText
+  readonly backToPortfolio: LocalizedText
   /** Total over the status union, so a new status cannot ship unlabelled. */
   readonly projectStatus: Readonly<Record<ProjectStatus, LocalizedText>>
   /** The two-letter switch in the header; not translated, it is the code. */

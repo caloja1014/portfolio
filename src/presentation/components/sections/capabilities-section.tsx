@@ -18,9 +18,16 @@ export function CapabilitiesSection({
   capabilities,
   ui,
 }: CapabilitiesSectionProps) {
+  const kickerId = `${section.id}-kicker`
+
   return (
-    <PageSection id={section.id}>
-      <Kicker phaseWord={ui.phaseLabel} phase={section.phase} label={section.kicker} />
+    <PageSection id={section.id} labelledBy={kickerId}>
+      <Kicker
+        id={kickerId}
+        phaseWord={ui.phaseLabel}
+        phase={section.phase}
+        label={section.kicker}
+      />
 
       <div className="mt-7 grid border-t border-divider sm:grid-cols-2">
         {capabilities.map((capability, index) => (

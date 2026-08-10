@@ -27,6 +27,10 @@ export const uiCopy: UiCopy = {
   localeGroupLabel: { 'en-US': 'Language', 'es-ES': 'Idioma' },
   skipToContent: { 'en-US': 'Skip to content', 'es-ES': 'Ir al contenido' },
   phaseLabel: { 'en-US': 'phase', 'es-ES': 'fase' },
+  backToPortfolio: {
+    'en-US': 'back to the portfolio',
+    'es-ES': 'volver al portafolio',
+  },
   projectStatus: {
     live: { 'en-US': 'live', 'es-ES': 'en producción' },
     delivered: { 'en-US': 'delivered', 'es-ES': 'entregado' },

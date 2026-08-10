@@ -1,5 +1,6 @@
 import type { CommunityInvolvement } from './community'
 import type { ContactInvitation } from './contact'
+import type { LinksBoard } from './links'
 import type { Profile } from './profile'
 import type { Section } from './section'
 import type { SiteMeta, UiCopy } from './site'
@@ -22,5 +23,7 @@ export interface Portfolio {
   readonly community: CommunityInvolvement
   readonly milestones: readonly Milestone[]
   readonly stack: readonly StackGroup[]
+  /** Rendered on `/links`, not on the home page. */
+  readonly links: LinksBoard
   readonly contact: ContactInvitation
 }

@@ -14,9 +14,16 @@ export interface TrajectorySectionProps {
 }
 
 export function TrajectorySection({ section, milestones, ui }: TrajectorySectionProps) {
+  const kickerId = `${section.id}-kicker`
+
   return (
-    <PageSection id={section.id}>
-      <Kicker phaseWord={ui.phaseLabel} phase={section.phase} label={section.kicker} />
+    <PageSection id={section.id} labelledBy={kickerId}>
+      <Kicker
+        id={kickerId}
+        phaseWord={ui.phaseLabel}
+        phase={section.phase}
+        label={section.kicker}
+      />
 
       <ol className="mt-7 flex flex-col border-l border-rule-accent pl-[26px]">
         {milestones.map((milestone, index) => (

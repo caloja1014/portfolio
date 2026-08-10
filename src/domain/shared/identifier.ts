@@ -24,6 +24,7 @@ export type MilestoneId = Identifier<'Milestone'>
 export type StackGroupId = Identifier<'StackGroup'>
 export type ContactChannelId = Identifier<'ContactChannel'>
 export type FigureId = Identifier<'Figure'>
+export type ProfileLinkId = Identifier<'ProfileLink'>
 export type FactId = Identifier<'Fact'>
 export type StatId = Identifier<'Stat'>
 export type TagId = Identifier<'Tag'>
@@ -35,6 +36,7 @@ export const milestoneId = (value: string): MilestoneId => brand(value)
 export const stackGroupId = (value: string): StackGroupId => brand(value)
 export const contactChannelId = (value: string): ContactChannelId => brand(value)
 export const figureId = (value: string): FigureId => brand(value)
+export const profileLinkId = (value: string): ProfileLinkId => brand(value)
 export const factId = (value: string): FactId => brand(value)
 export const statId = (value: string): StatId => brand(value)
 export const tagId = (value: string): TagId => brand(value)

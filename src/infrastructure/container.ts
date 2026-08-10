@@ -1,3 +1,4 @@
+import { GetLinksPage } from '../application/use-cases/get-links-page'
 import { GetPortfolioPage } from '../application/use-cases/get-portfolio-page'
 import type { PortfolioRepository } from '../domain/ports/portfolio-repository'
 import { StaticPortfolioRepository } from './repositories/static-portfolio.repository'
@@ -19,3 +20,4 @@ import { StaticPortfolioRepository } from './repositories/static-portfolio.repos
 const portfolioRepository: PortfolioRepository = new StaticPortfolioRepository()
 
 export const getPortfolioPage = new GetPortfolioPage(portfolioRepository)
+export const getLinksPage = new GetLinksPage(portfolioRepository)

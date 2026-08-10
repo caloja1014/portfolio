@@ -13,9 +13,16 @@ export interface StackSectionProps {
 }
 
 export function StackSection({ section, stack, ui }: StackSectionProps) {
+  const kickerId = `${section.id}-kicker`
+
   return (
-    <PageSection id={section.id}>
-      <Kicker phaseWord={ui.phaseLabel} phase={section.phase} label={section.kicker} />
+    <PageSection id={section.id} labelledBy={kickerId}>
+      <Kicker
+        id={kickerId}
+        phaseWord={ui.phaseLabel}
+        phase={section.phase}
+        label={section.kicker}
+      />
 
       <dl className="mt-6 font-mono text-[0.875rem] leading-[2.1] text-ink-muted">
         {stack.map((group, index) => (

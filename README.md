@@ -1,8 +1,13 @@
 # Carlos Loja — portfolio
 
-A single-page portfolio built on the **Industry** design system, in Next.js 16
-(Pages Router) with TypeScript, Tailwind and Radix UI primitives. Published in
-`en-US` and `es-ES`.
+A portfolio built on the **Industry** design system, in Next.js 16 (Pages
+Router) with TypeScript, Tailwind and Radix UI primitives. Published in `en-US`
+and `es-ES`.
+
+| Route | What it is |
+| --- | --- |
+| `/` | the portfolio — one page, seven numbered phases |
+| `/links` | the links board, the address to paste into a bio |
 
 ```bash
 npm run dev      # http://localhost:3000  (Spanish at /es-ES)
@@ -23,21 +28,23 @@ src/
 │   ├── shared/          Locale, LocalizedText, Identifier, DateRange
 │   └── ports/           PortfolioRepository — the seam to any content source
 ├── application/       use cases and the locale-resolved view model
-│   ├── dto/             PortfolioView — plain JSON, safe for getStaticProps
-│   ├── mappers/         Portfolio × Locale → PortfolioView
+│   ├── dto/             PortfolioView, LinksPageView — plain JSON, safe for props
+│   ├── mappers/         Portfolio × Locale → one page's view
 │   ├── services/        date formatting, content integrity checks
-│   └── use-cases/       GetPortfolioPage
+│   └── use-cases/       GetPortfolioPage, GetLinksPage
 ├── infrastructure/    adapters
 │   ├── content/         the typed content, one module per section
 │   ├── repositories/    StaticPortfolioRepository
 │   └── container.ts     composition root
 └── presentation/      React
-    ├── components/      primitives/ · layout/ · sections/
-    ├── views/           PortfolioPage
+    ├── components/      primitives/ · layout/ · sections/ · links/
+    ├── views/           PortfolioPage, LinksPage
     └── lib/
 ```
 
-`pages/index.tsx` holds the entire Next data layer:
+Each page gets its own use case and its own view, so `/` never carries the
+links board in its payload and `/links` never carries the portfolio.
+`pages/index.tsx` holds the entire Next data layer for the home page:
 
 ```ts
 export const getStaticProps: GetStaticProps<HomeProps> = async ({ locale }) => {

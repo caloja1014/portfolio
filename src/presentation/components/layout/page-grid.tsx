@@ -18,15 +18,22 @@ export function PageGrid({ children }: { children: ReactNode }) {
 
 export interface PageSectionProps {
   id?: string
+  /**
+   * Id of the element naming this section — the kicker. Without it a
+   * `<section>` is an unlabelled region and a screen reader announces seven
+   * identical landmarks.
+   */
+  labelledBy?: string
   className?: string
   children: ReactNode
 }
 
 /** One phase of the page, on the shared vertical beat. */
-export function PageSection({ id, className, children }: PageSectionProps) {
+export function PageSection({ id, labelledBy, className, children }: PageSectionProps) {
   return (
     <section
       id={id}
+      aria-labelledby={labelledBy}
       className={cn('scroll-mt-header px-gutter py-section-y', className)}
     >
       {children}

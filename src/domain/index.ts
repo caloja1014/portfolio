@@ -1,6 +1,7 @@
 export * from './errors'
 export * from './entities/community'
 export * from './entities/contact'
+export * from './entities/links'
 export * from './entities/media'
 export * from './entities/portfolio'
 export * from './entities/profile'
