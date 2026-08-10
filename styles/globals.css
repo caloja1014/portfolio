@@ -1,29 +1,337 @@
 /* Must precede all other rules: Turbopack enforces the CSS spec ordering for @import. */
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700;1,900&display=swap');
+@import "./tokens.css";
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
 @layer base {
-  :root {
-    --color-primary: 10, 25, 47;
-      --color-secondary: 58, 148, 138;
-      --color-tertiary: 204, 214, 246;
-      --color-quaternary: 136, 146, 176;
-      --color-quinary: 130, 141, 170;
-      --body-color: 233, 233, 233;
-    
+  html {
+    scroll-behavior: smooth;
   }
-  *{
-    @apply font-source-sans-pro;
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
-  button{
-    background-color: rgb(var(--color-primary));
-    color: rgb(var(--color-tertiary));
-    padding: 8px 16px;
-    border-radius: 0.5rem;
-    font-weight: bold;
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text-secondary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: none;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--color-link-hover);
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent-800);
+    color: var(--color-text);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+/*
+ * The design system's component layer, ported from its `styles.css`. These are
+ * the classes the system documents; the React components in
+ * `src/presentation/components` wear them and add layout with utilities.
+ */
+@layer components {
+  /* — the blueprint frame: square, hairline, registration marks at the corners.
+       Every card, figure and primary button wears it. — */
+  .blueprint {
+    position: relative;
+    border: 1px solid var(--color-divider);
+    border-radius: 0;
+  }
+
+  /* The overlay treatments clip their overlay; a blueprint wrapper draws its
+     registration marks outside the box, so when both share a wrapper the
+     frame must win. */
+  .blueprint.duotone {
+    overflow: visible;
+  }
+
+  .blueprint > .corner {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  }
+
+  .blueprint > .corner::before,
+  .blueprint > .corner::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+  }
+
+  .blueprint > .corner::before {
+    left: 5px;
+    top: 0;
+    width: 1px;
+    height: 100%;
+  }
+
+  .blueprint > .corner::after {
+    top: 5px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+  }
+
+  .blueprint > .corner.tl {
+    top: -6px;
+    left: -6px;
+  }
+
+  .blueprint > .corner.tr {
+    top: -6px;
+    right: -6px;
+  }
+
+  .blueprint > .corner.bl {
+    bottom: -6px;
+    left: -6px;
+  }
+
+  .blueprint > .corner.br {
+    bottom: -6px;
+    right: -6px;
+  }
+
+  /* — photography: desaturated and washed in the accent, like a screen print
+       that re-colors with the theme — */
+  .duotone {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--color-accent);
+    mix-blend-mode: color;
+  }
+
+  .duotone > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05) brightness(var(--duotone-brightness, 0.9));
+  }
+
+  /* — actions — */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: var(--font-heading-weight);
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--color-text);
+    background: transparent;
+    border: 1px solid var(--color-divider);
+    border-radius: 0;
+    padding: var(--space-2) calc(var(--space-3) * 1.2);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
+  }
+
+  .btn-primary:active {
+    background: var(--color-accent-active);
+    border-color: var(--color-accent-active);
+  }
+
+  .btn-primary > .corner {
+    color: color-mix(in srgb, var(--color-on-accent) 75%, transparent);
+  }
+
+  .btn-secondary {
+    border-color: var(--color-frame-strong);
+    color: var(--color-text);
+  }
+
+  .btn-secondary:hover {
+    background: color-mix(in srgb, var(--color-text) 7%, transparent);
+    color: var(--color-text);
+  }
+
+  .btn-secondary:active {
+    background: color-mix(in srgb, var(--color-text) 14%, transparent);
+  }
+
+  .btn-ghost {
+    color: var(--color-link);
+    border-color: transparent;
+    padding-inline: var(--space-1);
+  }
+
+  .btn-ghost:hover {
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    color: var(--color-link-hover);
+  }
+
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+
+  /* — labels — */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    padding: 3px 9px;
+    border-radius: 0;
+  }
+
+  /* The spec-sheet tag: mono on a hairline frame. This page's default, and the
+     one deviation from the system's tinted `.tag-*` fills — a wireframe
+     drawing does not carry filled chips. */
+  .tag-spec {
+    font-family: var(--font-mono);
+    border: 1px solid var(--color-frame);
+    color: var(--color-text-secondary);
+  }
+
+  .tag-highlight {
+    font-family: var(--font-mono);
+    border: 1px solid color-mix(in srgb, var(--color-accent-400) 50%, transparent);
+    color: var(--color-accent-300);
+  }
+
+  .tag-accent {
+    background: var(--color-accent-100);
+    color: var(--color-accent-800);
+  }
+
+  .tag-neutral {
+    background: var(--color-neutral-100);
+    color: var(--color-neutral-800);
+  }
+
+  .tag-outline {
+    border: 1px solid var(--color-accent);
+    color: var(--color-link);
+  }
+
+  /* — segmented control (the locale switch) — */
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--color-frame);
+    border-radius: 0;
+  }
+
+  .seg-item {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .seg-item + .seg-item {
+    border-left: 1px solid var(--color-frame);
+  }
+
+  .seg-item[data-state="on"] {
+    color: var(--color-text);
+  }
+
+  .seg-item:not([data-state="on"]):hover {
+    background: color-mix(in srgb, var(--color-text) 8%, transparent);
+    color: var(--color-text-secondary);
+  }
+
+  .seg-item:focus-visible {
+    outline-offset: -2px;
+  }
+
+  /* — modal, at the top elevation — */
+  .dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialog {
+    background: var(--color-bg);
+    border: 1px solid var(--color-divider);
+    border-radius: 0;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* — a horizontal rule; the system prefers whitespace, so this is used only
+       where the grid itself needs to be drawn — */
+  .hr {
+    height: 1px;
+    border: 0;
+    background: var(--color-divider);
   }
 }
