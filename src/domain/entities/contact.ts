@@ -17,6 +17,11 @@ export interface ContactChannel {
   readonly href: string | null
   /** Promoted to a button in the contact block rather than the footer rule. */
   readonly primary: boolean
+  /**
+   * Kept on record but withheld from the page when `false`. A channel that is
+   * still reachable is not always one you want published on the open web.
+   */
+  readonly published: boolean
 }
 
 export interface ContactInvitation {

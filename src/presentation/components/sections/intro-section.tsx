@@ -14,10 +14,11 @@ export interface IntroSectionProps {
   section: SectionView
   profile: ProfileView
   ui: UiCopyView
-  contactHref: string
+  /** The primary contact channel — a `mailto:`, not the contact anchor. */
+  bookCallHref: string
 }
 
-export function IntroSection({ section, profile, ui, contactHref }: IntroSectionProps) {
+export function IntroSection({ section, profile, ui, bookCallHref }: IntroSectionProps) {
   return (
     <>
       <PageSection id={section.id} className="pt-[calc(var(--section-y)+22px)]">
@@ -36,8 +37,8 @@ export function IntroSection({ section, profile, ui, contactHref }: IntroSection
         </div>
 
         <div className="mt-9 flex flex-wrap items-center gap-3">
-          <Button asChild variant="primary" size="lg">
-            <a href={contactHref}>{ui.bookCall}</a>
+          <Button asChild variant="primary" size="lg" className="px-7">
+            <a href={bookCallHref}>{ui.bookCall}</a>
           </Button>
           <Button asChild variant="secondary" size="lg" className="px-6">
             <a href={profile.resumeUrl} target="_blank" rel="noreferrer">

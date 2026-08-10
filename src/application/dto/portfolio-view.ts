@@ -186,6 +186,21 @@ export interface PortfolioView {
   readonly contact: ContactView
 }
 
+/**
+ * The channel every "book a call" points at. Guaranteed to exist and to carry
+ * an href by `assertPortfolioIntegrity`, so this throws rather than making
+ * every caller handle an absence the content cannot actually have.
+ */
+export function primaryContactChannel(view: PortfolioView): ContactChannelView & {
+  href: string
+} {
+  const channel = view.contact.channels.find((candidate) => candidate.primary)
+  if (!channel || channel.href === null) {
+    throw new Error('The portfolio view has no primary contact channel with an href.')
+  }
+  return { ...channel, href: channel.href }
+}
+
 /** Looks a section up by kind so a component can ask for its own header. */
 export function sectionOfKind(view: PortfolioView, kind: SectionKind): SectionView {
   const section = view.sections.find((candidate) => candidate.kind === kind)

@@ -13,10 +13,17 @@ const VARIANT_CLASS: Record<ButtonVariant, string> = {
   ghost: 'btn-ghost',
 }
 
+/*
+ * Sizes set the vertical rhythm and the type size only. Horizontal padding
+ * stays with the caller: the design pads a primary and the secondary beside it
+ * differently, and two `px-*` utilities on one element resolve by Tailwind's
+ * own ordering, not by the order they were written — an override here would
+ * quietly lose.
+ */
 const SIZE_CLASS: Record<ButtonSize, string> = {
   md: '',
-  lg: 'px-7 py-[13px] text-[0.9375rem]',
-  xl: 'px-[30px] py-[14px] text-base',
+  lg: 'py-[13px] text-[0.9375rem]',
+  xl: 'py-[14px] text-base',
 }
 
 export interface ButtonProps extends ComponentPropsWithoutRef<'button'> {

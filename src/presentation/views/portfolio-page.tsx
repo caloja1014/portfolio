@@ -1,4 +1,8 @@
-import { sectionOfKind, type PortfolioView } from '../../application/dto/portfolio-view'
+import {
+  primaryContactChannel,
+  sectionOfKind,
+  type PortfolioView,
+} from '../../application/dto/portfolio-view'
 import { PageGrid } from '../components/layout/page-grid'
 import { SiteHeader } from '../components/layout/site-header'
 import { Rule } from '../components/primitives/rule'
@@ -18,6 +22,7 @@ import { WorkSection } from '../components/sections/work-section'
 export function PortfolioPage({ view }: { view: PortfolioView }) {
   const { ui, profile } = view
   const contact = sectionOfKind(view, 'contact')
+  const bookCall = primaryContactChannel(view)
 
   return (
     <div className="min-h-screen bg-bg">
@@ -36,7 +41,7 @@ export function PortfolioPage({ view }: { view: PortfolioView }) {
             section={sectionOfKind(view, 'intro')}
             profile={profile}
             ui={ui}
-            contactHref={`#${contact.id}`}
+            bookCallHref={bookCall.href}
           />
 
           <CapabilitiesSection
@@ -70,7 +75,12 @@ export function PortfolioPage({ view }: { view: PortfolioView }) {
           <StackSection section={sectionOfKind(view, 'stack')} stack={view.stack} ui={ui} />
           <Rule />
 
-          <ContactSection section={contact} contact={view.contact} ui={ui} />
+          <ContactSection
+            section={contact}
+            contact={view.contact}
+            ui={ui}
+            primaryChannel={bookCall}
+          />
         </main>
       </PageGrid>
     </div>

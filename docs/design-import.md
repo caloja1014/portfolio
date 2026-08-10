@@ -54,6 +54,10 @@ protects; it is carried over from the design's `object-position`.
 - `SITE_ORIGIN` in `src/infrastructure/content/site.content.ts` is set to
   `https://caloja.dev`, inferred from the contact address in the design. It
   drives the canonical and `hreflang` URLs.
+- The phone number is kept in `contact.content.ts` with `published: false`, so
+  it is filtered out by the mapper and appears in neither the rendered footer
+  nor the page's JSON payload. Email is the only contact channel published;
+  both "Book a call" buttons point at it. Flip the flag to bring it back.
 - The Spanish copy is a first pass written during the import. The English is
   the design's own wording.
 - The footer year comes from `new Date().getFullYear()` at build time.

@@ -26,13 +26,16 @@ export const contact: ContactInvitation = {
       label: { 'en-US': EMAIL, 'es-ES': EMAIL },
       href: `mailto:${EMAIL}`,
       primary: true,
+      published: true,
     },
     {
+      // On record, off the page: email is the only channel published.
       id: contactChannelId('phone'),
       kind: 'phone',
       label: { 'en-US': PHONE, 'es-ES': PHONE },
       href: `tel:${PHONE.replace(/\s/g, '')}`,
       primary: false,
+      published: false,
     },
     {
       id: contactChannelId('location'),
@@ -40,6 +43,7 @@ export const contact: ContactInvitation = {
       label: { 'en-US': 'ecuador · utc−5', 'es-ES': 'ecuador · utc−5' },
       href: null,
       primary: false,
+      published: true,
     },
     {
       id: contactChannelId('linkedin'),
@@ -47,6 +51,7 @@ export const contact: ContactInvitation = {
       label: { 'en-US': 'linkedin', 'es-ES': 'linkedin' },
       href: 'https://www.linkedin.com/in/carlosloja/',
       primary: false,
+      published: true,
     },
     {
       id: contactChannelId('github'),
@@ -54,6 +59,7 @@ export const contact: ContactInvitation = {
       label: { 'en-US': 'github', 'es-ES': 'github' },
       href: 'https://github.com/caloja1014',
       primary: false,
+      published: true,
     },
   ],
   copyright: {

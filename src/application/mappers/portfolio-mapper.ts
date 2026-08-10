@@ -177,7 +177,11 @@ function mapContact(contact: ContactInvitation, locale: Locale): ContactView {
   return {
     headline: resolveText(contact.headline, locale),
     body: resolveText(contact.body, locale),
-    channels: contact.channels.map((channel) => mapContactChannel(channel, locale)),
+    // Unpublished channels never reach the view, so no component has to
+    // remember to check a flag before rendering one.
+    channels: contact.channels
+      .filter((channel) => channel.published)
+      .map((channel) => mapContactChannel(channel, locale)),
     copyright: resolveText(contact.copyright, locale),
   }
 }

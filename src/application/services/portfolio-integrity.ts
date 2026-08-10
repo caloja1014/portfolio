@@ -46,8 +46,15 @@ export function assertPortfolioIntegrity(portfolio: Portfolio): void {
     throw new ContentIntegrityError(`empty collections: ${empties.join(', ')}`)
   }
 
-  if (!portfolio.contact.channels.some((channel) => channel.primary)) {
+  const primaryChannel = portfolio.contact.channels.find((channel) => channel.primary)
+  if (primaryChannel === undefined) {
     throw new ContentIntegrityError('no contact channel is marked primary')
+  }
+  if (!primaryChannel.published) {
+    throw new ContentIntegrityError('the primary contact channel is unpublished')
+  }
+  if (primaryChannel.href === null) {
+    throw new ContentIntegrityError('the primary contact channel has no href')
   }
 
   const repeatedProjects = duplicates(portfolio.projects.map((project) => project.id))
