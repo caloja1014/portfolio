@@ -190,6 +190,14 @@ export function CalculadoraIR() {
               <option value={4}>4 cargas (17 canastas)</option>
               <option value={5}>5 o mas (20 canastas)</option>
             </select>
+            <div style={{ fontSize: 11, color: '#666', marginTop: 4 }}>
+              Tope de gasto: <strong>{fmt(r.topeGasto)}</strong>
+              {gastosPersonales <= r.topeGasto ? (
+                <span> · tus gastos ({fmt(gastosPersonales)}) estan por debajo, subir cargas no cambia la rebaja</span>
+              ) : (
+                <span style={{ color: '#8a6d00' }}> · topado, la rebaja usa el tope</span>
+              )}
+            </div>
           </div>
         </div>
 
