@@ -1,3 +1,5 @@
+import { GetArtifactPage } from '../application/use-cases/get-artifact-page'
+import { GetArtifactsPage } from '../application/use-cases/get-artifacts-page'
 import { GetLinksPage } from '../application/use-cases/get-links-page'
 import { GetPortfolioPage } from '../application/use-cases/get-portfolio-page'
 import type { PortfolioRepository } from '../domain/ports/portfolio-repository'
@@ -21,3 +23,5 @@ const portfolioRepository: PortfolioRepository = new StaticPortfolioRepository()
 
 export const getPortfolioPage = new GetPortfolioPage(portfolioRepository)
 export const getLinksPage = new GetLinksPage(portfolioRepository)
+export const getArtifactsPage = new GetArtifactsPage(portfolioRepository)
+export const getArtifactPage = new GetArtifactPage(portfolioRepository)

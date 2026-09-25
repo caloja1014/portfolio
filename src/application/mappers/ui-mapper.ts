@@ -30,6 +30,7 @@ export function mapUiCopy(ui: UiCopy, locale: Locale): UiCopyView {
     skipToContent: resolveText(ui.skipToContent, locale),
     phaseLabel: resolveText(ui.phaseLabel, locale),
     backToPortfolio: resolveText(ui.backToPortfolio, locale),
+    backToArtifacts: resolveText(ui.backToArtifacts, locale),
     projectStatus,
     locales: LOCALES.map((candidate) => ({
       locale: candidate,

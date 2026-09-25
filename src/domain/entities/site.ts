@@ -1,5 +1,6 @@
 import type { Locale } from '../shared/locale'
 import type { LocalizedText } from '../shared/localized'
+import type { ArtifactKind } from './artifact'
 import type { ProjectStatus } from './work'
 
 export interface SiteMeta {
@@ -26,8 +27,11 @@ export interface UiCopy {
   readonly skipToContent: LocalizedText
   readonly phaseLabel: LocalizedText
   readonly backToPortfolio: LocalizedText
+  readonly backToArtifacts: LocalizedText
   /** Total over the status union, so a new status cannot ship unlabelled. */
   readonly projectStatus: Readonly<Record<ProjectStatus, LocalizedText>>
+  /** Total over the kind union, so a new artifact kind cannot ship unlabelled. */
+  readonly artifactKind: Readonly<Record<ArtifactKind, LocalizedText>>
   /** The two-letter switch in the header; not translated, it is the code. */
   readonly localeCode: Readonly<Record<Locale, string>>
   readonly localeName: Readonly<Record<Locale, string>>

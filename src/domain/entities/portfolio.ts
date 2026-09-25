@@ -1,3 +1,4 @@
+import type { ArtifactsBoard } from './artifact'
 import type { CommunityInvolvement } from './community'
 import type { ContactInvitation } from './contact'
 import type { LinksBoard } from './links'
@@ -25,5 +26,7 @@ export interface Portfolio {
   readonly stack: readonly StackGroup[]
   /** Rendered on `/links`, not on the home page. */
   readonly links: LinksBoard
+  /** Rendered on `/artifacts` and `/artifacts/[slug]`, not on the home page. */
+  readonly artifacts: ArtifactsBoard
   readonly contact: ContactInvitation
 }

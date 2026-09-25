@@ -25,6 +25,18 @@ export const linksBoard: LinksBoard = {
   },
   items: [
     {
+      id: profileLinkId('artifacts'),
+      kind: 'website',
+      label: { 'en-US': 'Artifacts', 'es-ES': 'Artefactos' },
+      description: {
+        'en-US': 'Interactive tools, built with Claude.',
+        'es-ES': 'Herramientas interactivas, construidas con Claude.',
+      },
+      handle: null,
+      href: sameUrlInEveryLocale('/artifacts'),
+      published: true,
+    },
+    {
       id: profileLinkId('linkedin'),
       kind: 'linkedin',
       label: { 'en-US': 'LinkedIn', 'es-ES': 'LinkedIn' },

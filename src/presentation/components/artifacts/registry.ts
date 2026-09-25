@@ -1,0 +1,15 @@
+import type { ComponentType } from 'react'
+
+import { CalculadoraCredito } from './embeds/calculadora-credito'
+import { CalculadoraIR } from './embeds/calculadora-ir'
+
+/**
+ * The seam between an `Artifact`'s `component` key (content, resolved
+ * server-side) and the React component that actually renders it. Kept out of
+ * `application`/`domain` on purpose — those layers name a component, they
+ * never import one.
+ */
+export const ARTIFACT_COMPONENTS: Readonly<Record<string, ComponentType>> = {
+  'calculadora-credito': CalculadoraCredito,
+  'calculadora-ir': CalculadoraIR,
+}

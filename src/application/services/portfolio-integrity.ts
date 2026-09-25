@@ -71,4 +71,16 @@ export function assertPortfolioIntegrity(portfolio: Portfolio): void {
   if (repeatedLinks.length > 0) {
     throw new ContentIntegrityError(`duplicate link ids: ${repeatedLinks.join(', ')}`)
   }
+
+  const repeatedArtifactIds = duplicates(portfolio.artifacts.items.map((artifact) => artifact.id))
+  if (repeatedArtifactIds.length > 0) {
+    throw new ContentIntegrityError(`duplicate artifact ids: ${repeatedArtifactIds.join(', ')}`)
+  }
+
+  const repeatedArtifactSlugs = duplicates(
+    portfolio.artifacts.items.map((artifact) => artifact.slug),
+  )
+  if (repeatedArtifactSlugs.length > 0) {
+    throw new ContentIntegrityError(`duplicate artifact slugs: ${repeatedArtifactSlugs.join(', ')}`)
+  }
 }

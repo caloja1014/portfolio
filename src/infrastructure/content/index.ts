@@ -1,4 +1,5 @@
 import type { Portfolio } from '../../domain/entities/portfolio'
+import { artifactsBoard } from './artifacts.content'
 import { capabilities } from './capabilities.content'
 import { community } from './community.content'
 import { contact } from './contact.content'
@@ -25,5 +26,6 @@ export const portfolioContent: Portfolio = {
   milestones,
   stack,
   links: linksBoard,
+  artifacts: artifactsBoard,
   contact,
 }

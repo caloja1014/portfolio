@@ -28,6 +28,7 @@ export type ProfileLinkId = Identifier<'ProfileLink'>
 export type FactId = Identifier<'Fact'>
 export type StatId = Identifier<'Stat'>
 export type TagId = Identifier<'Tag'>
+export type ArtifactId = Identifier<'Artifact'>
 
 export const sectionId = (value: string): SectionId => brand(value)
 export const projectId = (value: string): ProjectId => brand(value)
@@ -40,3 +41,4 @@ export const profileLinkId = (value: string): ProfileLinkId => brand(value)
 export const factId = (value: string): FactId => brand(value)
 export const statId = (value: string): StatId => brand(value)
 export const tagId = (value: string): TagId => brand(value)
+export const artifactId = (value: string): ArtifactId => brand(value)
