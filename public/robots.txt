@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://caloja.dev/sitemap.xml
+Sitemap: https://www.caloja.dev/sitemap.xml

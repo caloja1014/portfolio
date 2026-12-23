@@ -1,6 +1,6 @@
 import type { SiteMeta, UiCopy } from '../../domain/entities/site'
 
-export const SITE_ORIGIN = 'https://caloja.dev'
+export const SITE_ORIGIN = 'https://www.caloja.dev'
 
 export const siteMeta: SiteMeta = {
   title: {
