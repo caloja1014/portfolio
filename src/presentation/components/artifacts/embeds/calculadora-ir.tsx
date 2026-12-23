@@ -18,6 +18,10 @@ const TABLA = [
 
 // Canasta Basica Familiar enero 2026 (INEC)
 const CBF = 821.8
+// Salario Basico Unificado: esta calculadora es del ejercicio 2026, asi que parte
+// del SBU de 2026 (USD 482, MDT-2025-195). Desde el 1 ene 2027 es USD 500 (Decreto Ejecutivo 538).
+const SBU_2026 = 482
+const SBU_2027 = 500
 // Aporte personal IESS y fondo de reserva
 const TASA_IESS = 0.0945
 const TASA_FR = 0.0833
@@ -57,6 +61,8 @@ export function CalculadoraIR() {
   const [aporteIESS, setAporteIESS] = useState(true)
   const [gastosPersonales, setGastosPersonales] = useState(5000)
   const [cargas, setCargas] = useState(0)
+  const [sbu, setSbu] = useState(SBU_2026)
+  const [ingresoCarga, setIngresoCarga] = useState(0)
   const [enfermedadCatastrofica, setEnfermedadCatastrofica] = useState(false)
   const [sueldos, setSueldos] = useState<number[]>(Array(12).fill(2000))
   const [editandoMeses, setEditandoMeses] = useState(false)
@@ -201,6 +207,38 @@ export function CalculadoraIR() {
             </div>
           </div>
         </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 12 }}>
+          <div>
+            <label style={{ fontSize: 13, fontWeight: 600, display: 'block' }}>Salario basico unificado (USD)</label>
+            <NumberField
+              value={sbu}
+              onChange={setSbu}
+              style={{ width: '100%', padding: 10, fontSize: 15, borderRadius: 8, border: '1px solid #ccc', marginTop: 4, boxSizing: 'border-box' }}
+            />
+            <div style={{ fontSize: 11, color: '#666', marginTop: 4 }}>
+              Ejercicio 2026: <strong>{fmt(SBU_2026)}</strong>. Desde el 1 ene 2027: {fmt(SBU_2027)}. Solo define si una carga
+              familiar califica.
+            </div>
+          </div>
+          <div>
+            <label style={{ fontSize: 13, fontWeight: 600, display: 'block' }}>Ingreso gravado anual de tu carga (USD)</label>
+            <NumberField
+              value={ingresoCarga}
+              onChange={setIngresoCarga}
+              style={{ width: '100%', padding: 10, fontSize: 15, borderRadius: 8, border: '1px solid #ccc', marginTop: 4, boxSizing: 'border-box' }}
+            />
+            <div style={{ fontSize: 11, color: '#666', marginTop: 4 }}>
+              Una carga puede ganar hasta 1 SBU al ano ({fmt(sbu)}) y seguir contando. Deja 0 si no tiene ingresos.
+            </div>
+          </div>
+        </div>
+        {cargas > 0 && ingresoCarga > sbu && (
+          <div style={{ background: '#fff8e1', border: '1px solid #ffe082', borderRadius: 10, padding: 10, marginTop: 10, fontSize: 12.5, color: '#8a6d00' }}>
+            Esa carga gana {fmt(ingresoCarga)} al ano, mas de 1 SBU ({fmt(sbu)}): no cuenta como carga familiar. Reduce el numero de
+            cargas para ver el tope correcto.
+          </div>
+        )}
 
         <label style={{ fontSize: 13, fontWeight: 600, display: 'block', marginTop: 12 }}>Fondo de reserva (8.33%)</label>
         <div style={{ display: 'flex', gap: 8, marginTop: 6, flexWrap: 'wrap' }}>
@@ -358,7 +396,7 @@ export function CalculadoraIR() {
       </div>
 
       <div style={{ fontSize: 11.5, color: '#777', marginTop: 14, lineHeight: 1.6, background: '#fafafa', borderRadius: 8, padding: 12 }}>
-        <strong>Notas:</strong> Los gastos personales no reducen la base imponible; dan una rebaja del 18% sobre el MENOR valor entre
+        <strong>Notas:</strong> Las cargas familiares solo cuentan si ganan hasta 1 salario basico unificado al ano (boletin SRI NAC-COM-26-006); el SBU no interviene en la tabla ni en el calculo del impuesto. Los gastos personales no reducen la base imponible; dan una rebaja del 18% sobre el MENOR valor entre
         tus gastos y el tope de canastas segun cargas, restada al impuesto causado. El fondo de reserva (8.33%) nace tras 1 ano con el
         mismo empleador, no paga IR ni aporte IESS; mensualizado se suma al rol, acumulado se deposita en el IESS. El IR se
         retiene en 11 cuotas de febrero a diciembre (enero no retiene); si tu sueldo cambia, la cuota se recalcula con lo que falta por

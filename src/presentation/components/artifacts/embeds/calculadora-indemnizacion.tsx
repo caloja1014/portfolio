@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react'
 
 import { NumberField } from './number-field'
 
-// Salario Basico Unificado 2026 (Acuerdo Ministerial MDT-2025-195)
-const SBU = 482
+// Salario Basico Unificado de referencia: USD 500 desde el 1 ene 2027 (Decreto Ejecutivo 538, 23-nov-2026).
+// En 2026 fue USD 482 (Acuerdo Ministerial MDT-2025-195). El usuario puede cambiarlo.
+const SBU_REFERENCIA = 500
+const SBU_2026 = 482
 const TASA_FR = 0.0833
 
 type Causa =
@@ -146,6 +148,7 @@ export function CalculadoraIndemnizacion() {
   const [salario, setSalario] = useState(1200)
   const [ingreso, setIngreso] = useState('2022-02-01')
   const [salida, setSalida] = useState('2026-12-23')
+  const [sbu, setSbu] = useState(SBU_REFERENCIA)
   const [region, setRegion] = useState<RegionDecimo>('sierra')
   const [decimo13Mensual, setDecimo13Mensual] = useState(false)
   const [decimo14Mensual, setDecimo14Mensual] = useState(false)
@@ -186,7 +189,7 @@ export function CalculadoraIndemnizacion() {
     const mesInicio14 = region === 'sierra' ? 8 : 3
     const inicioD14 = fs.m >= mesInicio14 ? { y: fs.y, m: mesInicio14, d: 1 } : { y: fs.y - 1, m: mesInicio14, d: 1 }
     const diasD14 = dias360(maxFecha(inicioD14, fi), fs)
-    const decimo14 = decimo14Mensual ? 0 : (SBU * diasD14) / 360
+    const decimo14 = decimo14Mensual ? 0 : (sbu * diasD14) / 360
 
     const vacacionesGeneradas =
       Array.from({ length: anosCompletos }, (_, i) => diasVacacionesAno(i + 1)).reduce((a, b) => a + b, 0) +
@@ -226,7 +229,7 @@ export function CalculadoraIndemnizacion() {
       indemnizaciones,
       total,
     }
-  }, [causa, salario, ingreso, salida, region, decimo13Mensual, decimo14Mensual, fondoReserva, vacacionesTomadas, diasPendientes, fraccion185])
+  }, [causa, salario, ingreso, salida, region, decimo13Mensual, decimo14Mensual, fondoReserva, vacacionesTomadas, diasPendientes, fraccion185, sbu])
 
   const anosTexto = r
     ? `${r.anosCompletos} ${r.anosCompletos === 1 ? 'ano' : 'anos'}${
@@ -238,7 +241,7 @@ export function CalculadoraIndemnizacion() {
     <div style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 780, margin: '0 auto', padding: 16, color: '#1a1a1a' }}>
       <h2 style={{ fontSize: 22, marginBottom: 4 }}>Calculadora de indemnizacion y liquidacion</h2>
       <p style={{ color: '#666', fontSize: 13, marginTop: 0 }}>
-        Ecuador - Codigo del Trabajo - SBU 2026: {fmt(SBU)} - estimacion referencial
+        Ecuador - Codigo del Trabajo - SBU de referencia: {fmt(SBU_REFERENCIA)} - estimacion referencial
       </p>
 
       <div style={{ background: '#f7f7f8', borderRadius: 12, padding: 16, marginTop: 12 }}>
@@ -276,6 +279,12 @@ export function CalculadoraIndemnizacion() {
           </Campo>
           <Campo label="Dias de vacaciones ya tomados (total)" hint="Suma todos los que has gozado desde que ingresaste.">
             <NumberField value={vacacionesTomadas} onChange={setVacacionesTomadas} style={inputStyle} />
+          </Campo>
+          <Campo
+            label="Salario basico unificado (USD)"
+            hint={`Referencia actual: ${fmt(SBU_REFERENCIA)} (desde el 1 ene 2027). En 2026 fue ${fmt(SBU_2026)}. Se usa para el decimo cuarto.`}
+          >
+            <NumberField value={sbu} onChange={setSbu} style={inputStyle} />
           </Campo>
           <Campo label="Dias del ultimo mes sin pagar" hint="Dias trabajados que aun no te han pagado (0 a 30).">
             <NumberField value={diasPendientes} onChange={setDiasPendientes} style={inputStyle} />
@@ -385,7 +394,7 @@ export function CalculadoraIndemnizacion() {
             />
             <Fila
               label="Decimo cuarto proporcional"
-              nota={decimo14Mensual ? 'Mensualizado: ya lo cobraste.' : `${r.diasD14} dias del periodo. Base: SBU ${fmt(SBU)}.`}
+              nota={decimo14Mensual ? 'Mensualizado: ya lo cobraste.' : `${r.diasD14} dias del periodo. Base: SBU ${fmt(sbu)}.`}
               value={r.decimo14}
             />
             <Fila
