@@ -85,12 +85,12 @@ export const artifactsBoard: ArtifactsBoard = {
       description: {
         'en-US': [
           'Enter a gross monthly salary and the calculator applies the 2026 SRI income tax table, the 9.45% IESS employee contribution, and the 18% personal-expense deduction — capped by the basic-basket allowance for your number of dependents — to project the annual tax owed and the effective and marginal rates.',
-          "It also reproduces the progressive monthly withholding employers use in Ecuador: each month's retention is based on the income earned to date, projected across the year, so a raise or a bonus mid-year shows up the same way it would on a real payslip. The reserve fund (fondo de reserva) can be modelled as monthly, accumulated at the IESS, or not yet vested.",
+          "It also reproduces the progressive monthly withholding employers use in Ecuador: the tax is withheld in 11 installments from February to December (nothing in January), each based on the income earned to date projected across the year, so a raise or a bonus mid-year shows up the same way it would on a real payslip. The reserve fund (fondo de reserva) can be modelled as monthly, accumulated at the IESS, or not yet vested.",
           'Built for Ecuador\'s 2026 tax table (Resolución NAC-DGERCGC25-00000043) and the January 2026 canasta básica familiar; the tool is in Spanish, and the figures are estimates to confirm with an accountant or the SRI.',
         ],
         'es-ES': [
           'Ingresa un sueldo bruto mensual y la calculadora aplica la tabla de Impuesto a la Renta 2026 del SRI, el aporte personal al IESS (9.45%) y la rebaja del 18% por gastos personales —topada según el número de cargas familiares— para proyectar el impuesto anual, la tasa efectiva y la tasa marginal.',
-          'También reproduce la retención mensual progresiva que usan los empleadores en Ecuador: la retención de cada mes se calcula proyectando el ingreso acumulado a esa fecha sobre el año completo, de modo que un aumento o un bono a mitad de año se refleja igual que en un rol de pagos real. El fondo de reserva se puede modelar como mensualizado, acumulado en el IESS, o aún sin derecho.',
+          'También reproduce la retención mensual progresiva que usan los empleadores en Ecuador: el impuesto se retiene en 11 cuotas de febrero a diciembre (enero no retiene), calculadas proyectando el ingreso acumulado a esa fecha sobre el año completo, de modo que un aumento o un bono a mitad de año se refleja igual que en un rol de pagos real. El fondo de reserva se puede modelar como mensualizado, acumulado en el IESS, o aún sin derecho.',
           'Construida sobre la tabla 2026 del SRI (Resolución NAC-DGERCGC25-00000043) y la canasta básica familiar de enero 2026; los valores son referenciales, confírmalos con tu contador o el SRI.',
         ],
       },

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 
 import { NumberField } from './number-field'
 
-// Tabla IR personas naturales Ecuador 2026 (Resolucion NAC-DGERCGC25-00000043)
+// Tabla IR personas naturales Ecuador 2026 (Resolucion NAC-DGERCGC25-00000043); verificada dic-2026
 const TABLA = [
   { desde: 0, hasta: 12208, base: 0, pct: 0 },
   { desde: 12208, hasta: 15549, base: 0, pct: 0.05 },
@@ -96,10 +96,11 @@ export function CalculadoraIR() {
     const tasaEfectiva = ingresoAnual > 0 ? (impuestoFinal / ingresoAnual) * 100 : 0
     const gastoExcedido = gastosPersonales > topeGasto
 
-    // ---- Desglose mensual: RETENCION PROGRESIVA ----
-    // Cada mes se proyecta el ingreso anual a partir del sueldo gravado acumulado
-    // a la fecha, se calcula el IR proyectado, se aplica la rebaja y se retiene la
-    // diferencia entre el impuesto objetivo acumulado y lo ya retenido.
+    // ---- Desglose mensual: retencion en 11 cuotas (febrero a diciembre) ----
+    // En enero no se retiene IR: el empleador recibe la proyeccion de gastos en
+    // febrero. Desde febrero se proyecta el ingreso anual con el sueldo gravado
+    // acumulado, se calcula el IR proyectado y se reparte lo que falta por retener
+    // entre los meses restantes (11 en febrero, 1 en diciembre).
     const detalleMensual: DetalleMes[] = []
     let acumGravado = 0
     let yaRetenido = 0
@@ -109,13 +110,13 @@ export function CalculadoraIR() {
       const gravadoMes = Math.max(0, sb - aporteMes)
       acumGravado += gravadoMes
 
-      const mesesTranscurridos = i + 1
-      const baseProyectada = (acumGravado / mesesTranscurridos) * 12
-      const causadoProy = impuestoCausado(baseProyectada)
-      const irProyectado = Math.max(0, causadoProy - rebaja)
-      const objetivoAcum = irProyectado * (mesesTranscurridos / 12)
-      const irMes = Math.max(0, objetivoAcum - yaRetenido)
-      yaRetenido += irMes
+      let irMes = 0
+      if (i >= 1) {
+        const baseProyectada = (acumGravado / (i + 1)) * 12
+        const irProyectado = Math.max(0, impuestoCausado(baseProyectada) - rebaja)
+        irMes = Math.max(0, (irProyectado - yaRetenido) / (12 - i))
+        yaRetenido += irMes
+      }
 
       const frMes = modalidadFR === 'mensualizado' ? sb * TASA_FR : 0
       const frAcumuladoMes = modalidadFR === 'acumulado' ? sb * TASA_FR : 0
@@ -125,7 +126,7 @@ export function CalculadoraIR() {
 
     const frAnual = modalidadFR === 'no' ? 0 : ingresoAnual * TASA_FR
     const frAcumuladoAnual = modalidadFR === 'acumulado' ? frAnual : 0
-    const netoEnMano = ingresoAnual - aporte - impuestoFinal + (modalidadFR === 'mensualizado' ? frAnual : 0)
+    const netoEnMano = ingresoAnual - aporte - yaRetenido + (modalidadFR === 'mensualizado' ? frAnual : 0)
 
     return {
       ingresoAnual,
@@ -138,7 +139,8 @@ export function CalculadoraIR() {
       impuestoFinal,
       tasaEfectiva,
       tasaMarginal: tramoMarginal(baseImponible) * 100,
-      retencionMensual: impuestoFinal / 12,
+      retencionMensual: impuestoFinal / 11,
+      totalRetenido: yaRetenido,
       gastoExcedido,
       canastas,
       detalleMensual,
@@ -358,8 +360,9 @@ export function CalculadoraIR() {
       <div style={{ fontSize: 11.5, color: '#777', marginTop: 14, lineHeight: 1.6, background: '#fafafa', borderRadius: 8, padding: 12 }}>
         <strong>Notas:</strong> Los gastos personales no reducen la base imponible; dan una rebaja del 18% sobre el MENOR valor entre
         tus gastos y el tope de canastas segun cargas, restada al impuesto causado. El fondo de reserva (8.33%) nace tras 1 ano con el
-        mismo empleador, no paga IR ni aporte IESS; mensualizado se suma al rol, acumulado se deposita en el IESS. En el desglose
-        mensual, la retencion de IR de cada mes es proporcional a su sueldo gravado: meses con sueldo mas alto descuentan mas IR. Los
+        mismo empleador, no paga IR ni aporte IESS; mensualizado se suma al rol, acumulado se deposita en el IESS. El IR se
+        retiene en 11 cuotas de febrero a diciembre (enero no retiene); si tu sueldo cambia, la cuota se recalcula con lo que falta por
+        retener. La diferencia con el impuesto real se ajusta al declarar en marzo. Los
         decimos 13 y 14 no estan incluidos aqui. Estimacion referencial; confirma con tu contador o el SRI.
       </div>
     </div>
@@ -383,7 +386,7 @@ function NetoDesglose({ d, modalidadFR }: { d: DetalleMes; modalidadFR: Modalida
     <div style={{ marginTop: 12 }}>
       <NetoDesgloseRow label="Sueldo bruto" value={d.sb} />
       <NetoDesgloseRow label="Aporte IESS (9.45%)" value={d.aporteMes} color="#b71c1c" sign="- " />
-      <NetoDesgloseRow label="Retencion IR (proyectada)" value={d.irMes} color="#b71c1c" sign="- " />
+      <NetoDesgloseRow label="Retencion IR (cuota feb-dic)" value={d.irMes} color="#b71c1c" sign="- " />
       {modalidadFR === 'mensualizado' && (
         <NetoDesgloseRow label="Fondo de reserva (8.33%)" value={d.frMes} color="#1b5e20" sign="+ " />
       )}
