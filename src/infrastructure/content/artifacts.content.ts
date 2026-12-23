@@ -48,6 +48,20 @@ export const artifactsBoard: ArtifactsBoard = {
           'La herramienta corre completamente en el navegador, en español, con cifras en dólares y formato numérico es-EC.',
         ],
       },
+      howItWorks: {
+        'en-US': [
+          'Set the loan amount, the annual interest rate and the term in months — move each slider or type the value.',
+          'Choose the amortization method. French keeps the installment the same every month; German keeps the capital payment the same, so the installment shrinks as the balance falls.',
+          'Read the result: the monthly installment (or first-to-last installment for German), the total paid, the total interest and the financial cost as a percentage of the loan.',
+          'Open the amortization table to see the capital, interest and remaining balance of every installment, page by page.',
+        ],
+        'es-ES': [
+          'Define el monto del crédito, la tasa de interés anual y el plazo en meses: mueve cada control deslizante o escribe el valor.',
+          'Elige el método de amortización. El Francés mantiene la cuota igual todos los meses; el Alemán mantiene el capital constante, así que la cuota baja a medida que cae el saldo.',
+          'Lee el resultado: la cuota mensual (o de la primera a la última cuota en el Alemán), el total pagado, el total de intereses y el costo financiero como porcentaje del crédito.',
+          'Abre la tabla de amortización para ver el capital, el interés y el saldo de cada cuota, página por página.',
+        ],
+      },
       kind: 'calculator',
       tags: ['finance', 'ecuador', 'react'],
       publishedAt: '2026-09-25',
@@ -78,6 +92,22 @@ export const artifactsBoard: ArtifactsBoard = {
           'Ingresa un sueldo bruto mensual y la calculadora aplica la tabla de Impuesto a la Renta 2026 del SRI, el aporte personal al IESS (9.45%) y la rebaja del 18% por gastos personales —topada según el número de cargas familiares— para proyectar el impuesto anual, la tasa efectiva y la tasa marginal.',
           'También reproduce la retención mensual progresiva que usan los empleadores en Ecuador: la retención de cada mes se calcula proyectando el ingreso acumulado a esa fecha sobre el año completo, de modo que un aumento o un bono a mitad de año se refleja igual que en un rol de pagos real. El fondo de reserva se puede modelar como mensualizado, acumulado en el IESS, o aún sin derecho.',
           'Construida sobre la tabla 2026 del SRI (Resolución NAC-DGERCGC25-00000043) y la canasta básica familiar de enero 2026; los valores son referenciales, confírmalos con tu contador o el SRI.',
+        ],
+      },
+      howItWorks: {
+        'en-US': [
+          'Enter your gross monthly salary in USD.',
+          'Add your yearly personal expenses and pick your number of dependents. The 18% deduction applies to the lower of your expenses and the cap for your dependents.',
+          'Say how you receive the reserve fund (fondo de reserva): monthly in your payslip, accumulated at the IESS, or not yet vested if you have worked less than a year.',
+          'Optional: open the monthly editor to enter raises or bonuses for specific months. The withholding is recalculated progressively, as an employer would.',
+          'Read the annual summary — gross income, IESS contribution, taxable base, tax by table, deduction and tax payable — and the month-by-month net salary below it. Figures are estimates.',
+        ],
+        'es-ES': [
+          'Ingresa tu sueldo bruto mensual en USD.',
+          'Agrega tus gastos personales del año y elige tu número de cargas familiares. La rebaja del 18% se aplica sobre el menor valor entre tus gastos y el tope para tus cargas.',
+          'Indica cómo recibes el fondo de reserva: mensualizado en el rol, acumulado en el IESS, o aún sin derecho si llevas menos de un año.',
+          'Opcional: abre el editor mensual para ingresar aumentos o bonos en meses específicos. La retención se recalcula de forma progresiva, como lo haría un empleador.',
+          'Lee el resumen anual —ingreso bruto, aporte al IESS, base imponible, impuesto por tabla, rebaja e impuesto a pagar— y debajo el sueldo neto mes a mes. Los valores son referenciales.',
         ],
       },
       kind: 'calculator',

@@ -251,9 +251,9 @@ export function CalculadoraCredito() {
               Simulador financiero
             </span>
           </div>
-          <h1 style={{ fontSize: 26, fontWeight: 800, color: '#FFFFFF', margin: 0, lineHeight: 1.2 }}>
+          <h2 style={{ fontSize: 26, fontWeight: 800, color: '#FFFFFF', margin: 0, lineHeight: 1.2 }}>
             Calculadora de Crédito
-          </h1>
+          </h2>
           <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)', margin: '6px 0 0', fontWeight: 400 }}>
             Método Francés · Método Alemán · Tabla de amortización
           </p>

@@ -35,6 +35,8 @@ export const uiCopy: UiCopy = {
     'en-US': 'back to artifacts',
     'es-ES': 'volver a artefactos',
   },
+  howItWorks: { 'en-US': 'How it works', 'es-ES': 'Cómo funciona' },
+  aboutThisTool: { 'en-US': 'About this tool', 'es-ES': 'Sobre esta herramienta' },
   projectStatus: {
     live: { 'en-US': 'live', 'es-ES': 'en producción' },
     delivered: { 'en-US': 'delivered', 'es-ES': 'entregado' },

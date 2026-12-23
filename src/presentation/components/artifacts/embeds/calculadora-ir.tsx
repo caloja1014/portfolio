@@ -151,7 +151,7 @@ export function CalculadoraIR() {
 
   return (
     <div style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 780, margin: '0 auto', padding: 16, color: '#1a1a1a' }}>
-      <h1 style={{ fontSize: 22, marginBottom: 4 }}>Calculadora Impuesto a la Renta 2026</h1>
+      <h2 style={{ fontSize: 22, marginBottom: 4 }}>Calculadora Impuesto a la Renta 2026</h2>
       <p style={{ color: '#666', fontSize: 13, marginTop: 0 }}>
         Ecuador - relacion de dependencia - tabla SRI vigente - CBF ene-2026: {fmt(CBF)}
       </p>

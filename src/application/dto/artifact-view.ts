@@ -27,6 +27,7 @@ export interface ArtifactDetailView {
   readonly title: string
   readonly summary: string
   readonly description: readonly string[]
+  readonly howItWorks: readonly string[]
   readonly kind: string
   readonly kindLabel: string
   readonly tags: readonly string[]

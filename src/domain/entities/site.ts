@@ -28,6 +28,8 @@ export interface UiCopy {
   readonly phaseLabel: LocalizedText
   readonly backToPortfolio: LocalizedText
   readonly backToArtifacts: LocalizedText
+  readonly howItWorks: LocalizedText
+  readonly aboutThisTool: LocalizedText
   /** Total over the status union, so a new status cannot ship unlabelled. */
   readonly projectStatus: Readonly<Record<ProjectStatus, LocalizedText>>
   /** Total over the kind union, so a new artifact kind cannot ship unlabelled. */

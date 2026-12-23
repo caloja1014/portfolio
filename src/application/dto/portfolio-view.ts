@@ -174,6 +174,8 @@ export interface UiCopyView {
   readonly phaseLabel: string
   readonly backToPortfolio: string
   readonly backToArtifacts: string
+  readonly howItWorks: string
+  readonly aboutThisTool: string
   readonly projectStatus: Readonly<Record<ProjectStatus, string>>
   readonly locales: readonly LocaleOptionView[]
 }

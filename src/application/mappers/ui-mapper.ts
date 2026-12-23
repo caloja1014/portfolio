@@ -31,6 +31,8 @@ export function mapUiCopy(ui: UiCopy, locale: Locale): UiCopyView {
     phaseLabel: resolveText(ui.phaseLabel, locale),
     backToPortfolio: resolveText(ui.backToPortfolio, locale),
     backToArtifacts: resolveText(ui.backToArtifacts, locale),
+    howItWorks: resolveText(ui.howItWorks, locale),
+    aboutThisTool: resolveText(ui.aboutThisTool, locale),
     projectStatus,
     locales: LOCALES.map((candidate) => ({
       locale: candidate,

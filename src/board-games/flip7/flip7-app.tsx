@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 
 import { toLocale } from '../../domain/shared/locale'
 import { cn } from '../../presentation/lib/cn'
-import { GameShell } from '../shared/game-shell'
+import { AppShell } from '../../presentation/components/layout/app-shell'
 import { useLocalState } from '../shared/use-local-state'
 import { FLIP7_COPY, type Flip7Copy } from './copy'
 import {
@@ -79,7 +79,7 @@ export function Flip7App() {
   const game = store.game
 
   return (
-    <GameShell
+    <AppShell
       backHref="/board-games"
       backLabel={copy.back}
       title={`${copy.title} · ${copy.tagline}`}
@@ -113,7 +113,7 @@ export function Flip7App() {
       ) : (
         <Board key={game.players.map((p) => p.id).join()} copy={copy} game={game} onChange={setGame} />
       )}
-    </GameShell>
+    </AppShell>
   )
 }
 

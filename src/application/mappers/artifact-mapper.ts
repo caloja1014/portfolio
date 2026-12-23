@@ -30,6 +30,7 @@ export function mapArtifactDetail(
     title: resolveText(artifact.title, locale),
     summary: resolveText(artifact.summary, locale),
     description: resolveProse(artifact.description, locale),
+    howItWorks: resolveProse(artifact.howItWorks, locale),
     kind: artifact.kind,
     kindLabel: resolveText(ui.artifactKind[artifact.kind], locale),
     tags: artifact.tags,

@@ -21,6 +21,8 @@ export interface Artifact {
   readonly title: LocalizedText
   readonly summary: LocalizedText
   readonly description: LocalizedProse
+  /** Ordered steps for using it, shown beside the tool as "How it works". */
+  readonly howItWorks: LocalizedProse
   readonly kind: ArtifactKind
   readonly tags: readonly string[]
   /** ISO date, e.g. `"2026-09-25"`. */
