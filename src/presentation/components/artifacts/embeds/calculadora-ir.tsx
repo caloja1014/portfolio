@@ -308,7 +308,7 @@ export function CalculadoraIR() {
         </div>
 
         {!sueldoVaria ? (
-          <NetoDesglose d={r.detalleMensual[0]} modalidadFR={modalidadFR} />
+          <NetoDesglose d={r.detalleMensual[1]} enero={r.detalleMensual[0]} modalidadFR={modalidadFR} />
         ) : (
           <div style={{ overflowX: 'auto', marginTop: 12 }}>
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5 }}>
@@ -381,9 +381,10 @@ function NetoDesgloseRow({ label, value, color, sign }: { label: string; value: 
   )
 }
 
-function NetoDesglose({ d, modalidadFR }: { d: DetalleMes; modalidadFR: ModalidadFR }) {
+function NetoDesglose({ d, enero, modalidadFR }: { d: DetalleMes; enero: DetalleMes; modalidadFR: ModalidadFR }) {
   return (
     <div style={{ marginTop: 12 }}>
+      <div style={{ fontSize: 12, color: '#666', marginBottom: 4 }}>Cada mes de febrero a diciembre (11 cuotas)</div>
       <NetoDesgloseRow label="Sueldo bruto" value={d.sb} />
       <NetoDesgloseRow label="Aporte IESS (9.45%)" value={d.aporteMes} color="#b71c1c" sign="- " />
       <NetoDesgloseRow label="Retencion IR (cuota feb-dic)" value={d.irMes} color="#b71c1c" sign="- " />
@@ -393,6 +394,9 @@ function NetoDesglose({ d, modalidadFR }: { d: DetalleMes; modalidadFR: Modalida
       <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0 2px', fontSize: 18, fontWeight: 700 }}>
         <span>Neto a recibir</span>
         <span style={{ color: '#1b5e20' }}>{fmt(d.neto)}</span>
+      </div>
+      <div style={{ fontSize: 11.5, color: '#666', marginTop: 6 }}>
+        Enero no retiene IR: ese mes recibes {fmt(enero.neto)} (sin descuento de renta).
       </div>
       {modalidadFR === 'acumulado' && (
         <div style={{ fontSize: 11.5, color: '#5e35b1', marginTop: 4 }}>
