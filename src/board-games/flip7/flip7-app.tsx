@@ -1,6 +1,6 @@
-import { Plus, Trash2, Undo2, X } from 'lucide-react'
+import { Check, Moon, Plus, Sun, Trash2, Undo2, X } from 'lucide-react'
 import { useRouter } from 'next/router'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useSyncExternalStore } from 'react'
 
 import { toLocale } from '../../domain/shared/locale'
 import { cn } from '../../presentation/lib/cn'
@@ -24,14 +24,46 @@ import {
   winner,
 } from './model'
 import { EMPTY_STORE, STORE_KEY, type Flip7Store, isStore, newGame } from './store'
-import { CORAL, MODIFIER, PAGE, NAVY, NUMBER_COLORS, PAPER, SEAT_COLORS, TABLE, TEAL } from './theme'
+import {
+  CARD_DARK,
+  CARD_LIGHT,
+  CORAL,
+  MODIFIER,
+  NAVY,
+  NUMBER_COLORS,
+  PAGE,
+  PAPER,
+  SEAT_COLORS,
+  TABLE,
+  TEAL,
+  ink,
+  page,
+} from './theme'
 
 const MAX_PLAYERS = 18
 const seatColor = (i: number) => SEAT_COLORS[i % SEAT_COLORS.length] ?? CORAL
 
+type ThemeChoice = 'system' | 'light' | 'dark'
+const THEME_KEY = 'board-games:theme'
+const isThemeChoice = (v: unknown): v is ThemeChoice => v === 'system' || v === 'light' || v === 'dark'
+
+const DARK_QUERY = '(prefers-color-scheme: dark)'
+function subscribeSystemDark(notify: () => void) {
+  const mq = window.matchMedia(DARK_QUERY)
+  mq.addEventListener('change', notify)
+  return () => mq.removeEventListener('change', notify)
+}
+
 export function Flip7App() {
   const router = useRouter()
   const copy = FLIP7_COPY[toLocale(router.locale)]
+  const [themeChoice, setThemeChoice] = useLocalState<ThemeChoice>(THEME_KEY, 'system', isThemeChoice)
+  const systemDark = useSyncExternalStore(
+    subscribeSystemDark,
+    () => window.matchMedia(DARK_QUERY).matches,
+    () => false,
+  )
+  const dark = themeChoice === 'dark' || (themeChoice === 'system' && systemDark)
   const [store, setStore, ready] = useLocalState<Flip7Store>(STORE_KEY, EMPTY_STORE, isStore)
 
   const startGame = (mode: Mode, brutal: boolean, names: string[], target: number) =>
@@ -86,7 +118,7 @@ function CardFace({
 }) {
   return (
     <div
-      className={cn('rounded-2xl border-[3px] shadow-[0_3px_0_rgba(42,48,113,0.35)]', className)}
+      className={cn('rounded-2xl border-[3px] shadow-[0_3px_0_rgb(var(--f7-ink-rgb)/0.35)]', className)}
       style={{ background: PAPER, color: NAVY, borderColor: NAVY, ...style }}
     >
       {children}
@@ -142,7 +174,7 @@ function Setup({
               style={{
                 background: PAPER,
                 color: NAVY,
-                borderColor: mode === m ? NAVY : 'rgba(42,48,113,0.25)',
+                borderColor: mode === m ? NAVY : 'rgb(var(--f7-ink-rgb)/0.25)',
                 boxShadow: mode === m ? `0 0 0 3px ${CORAL}` : undefined,
               }}
             >
@@ -160,9 +192,9 @@ function Setup({
             onClick={() => setBrutal(!brutal)}
             className="mt-3 flex w-full items-center gap-4 rounded-2xl border-2 p-4 text-left transition"
             style={{
-              background: brutal ? CORAL : 'rgba(42,48,113,0.06)',
+              background: brutal ? CORAL : 'rgb(var(--f7-ink-rgb)/0.06)',
               color: brutal ? PAGE : NAVY,
-              borderColor: brutal ? NAVY : 'rgba(42,48,113,0.25)',
+              borderColor: brutal ? NAVY : 'rgb(var(--f7-ink-rgb)/0.25)',
             }}
           >
             <span className="min-w-0 flex-1">
@@ -172,7 +204,7 @@ function Setup({
             <span
               aria-hidden="true"
               className="h-6 w-11 shrink-0 rounded-full p-0.5 transition"
-              style={{ background: brutal ? NAVY : 'rgba(42,48,113,0.25)' }}
+              style={{ background: brutal ? NAVY : 'rgb(var(--f7-ink-rgb)/0.25)' }}
             >
               <span
                 className="block h-5 w-5 rounded-full transition-transform"
@@ -197,7 +229,7 @@ function Setup({
                 placeholder={copy.setup.namePlaceholder(i + 1)}
                 maxLength={24}
                 aria-label={copy.setup.namePlaceholder(i + 1)}
-                className="min-w-0 flex-1 rounded-xl border-2 border-[#2a3071]/30 px-4 py-3 text-[1.0625rem] font-semibold placeholder:font-normal placeholder:text-[#2a3071]/50 focus:border-[#2a3071] focus:outline-none"
+                className="min-w-0 flex-1 rounded-xl border-2 border-[rgb(var(--f7-ink-rgb)/0.30)] px-4 py-3 text-[1.0625rem] font-semibold placeholder:font-normal placeholder:text-[rgb(var(--f7-ink-rgb)/0.5)] focus:border-[color:var(--f7-ink)] focus:outline-none"
                 style={{ background: PAPER, color: NAVY }}
               />
               {names.length > 2 ? (
@@ -206,7 +238,7 @@ function Setup({
                   aria-label={copy.setup.remove}
                   onClick={() => setNames(names.filter((_, j) => j !== i))}
                   className="rounded-xl px-3 opacity-70 hover:opacity-100"
-                  style={{ background: 'rgba(42,48,113,0.1)' }}
+                  style={{ background: 'rgb(var(--f7-ink-rgb)/0.1)' }}
                 >
                   <X size={16} aria-hidden="true" />
                 </button>
@@ -237,7 +269,7 @@ function Setup({
           step={10}
           value={target}
           onChange={(e) => setTarget(Math.max(10, Number(e.target.value) || DEFAULT_TARGET))}
-          className="w-28 rounded-xl border-2 border-[#2a3071]/30 px-3 py-2 text-center font-heading text-[1.5rem] font-bold"
+          className="w-28 rounded-xl border-2 border-[rgb(var(--f7-ink-rgb)/0.30)] px-3 py-2 text-center font-heading text-[1.5rem] font-bold"
           style={{ background: PAPER, color: NAVY }}
         />
       </section>
@@ -247,7 +279,7 @@ function Setup({
           type="button"
           disabled={!canStart}
           onClick={() => onStart(mode, brutal, cleaned, target)}
-          className="rounded-2xl py-4 font-heading text-[1.5rem] font-bold shadow-[0_4px_0_rgba(42,48,113,0.4)] transition active:translate-y-0.5 disabled:opacity-50"
+          className="rounded-2xl py-4 font-heading text-[1.5rem] font-bold shadow-[0_4px_0_rgb(var(--f7-ink-rgb)/0.4)] transition active:translate-y-0.5 disabled:opacity-50"
           style={{ background: NAVY, color: PAGE }}
         >
           {canStart ? copy.setup.start : copy.setup.minPlayers}
@@ -302,7 +334,7 @@ function Board({
           🏆 {copy.board.won(won.name)}
         </p>
       ) : tied ? (
-        <p className="mb-4 rounded-2xl bg-[#2a3071]/10 px-4 py-3 text-body">{copy.board.tieNote}</p>
+        <p className="mb-4 rounded-2xl bg-[rgb(var(--f7-ink-rgb)/0.1)] px-4 py-3 text-body">{copy.board.tieNote}</p>
       ) : null}
 
       <ol className="flex flex-col gap-2.5">
@@ -324,7 +356,7 @@ function Board({
                   <span className="min-w-0 flex-1 truncate font-heading text-[1.375rem] font-bold">{p.name}</span>
                   <span className="font-heading text-[2.25rem] font-bold leading-none tabular-nums">{total}</span>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-full" style={{ background: 'rgba(42,48,113,0.15)' }} aria-hidden="true">
+                <div className="mt-2 h-2 overflow-hidden rounded-full" style={{ background: 'rgb(var(--f7-ink-rgb)/0.15)' }} aria-hidden="true">
                   <div
                     className="h-full rounded-full transition-[width]"
                     style={{ width: `${pct}%`, background: seatColor(seat) }}
@@ -345,7 +377,7 @@ function Board({
 
       <div
         className="sticky bottom-0 -mx-4 mt-6 flex flex-col gap-3 px-4 py-3 backdrop-blur-[6px]"
-        style={{ background: 'rgba(254,248,224,0.94)', borderTop: '2px solid rgba(42,48,113,0.2)' }}
+        style={{ background: page(0.94), borderTop: '2px solid rgb(var(--f7-ink-rgb)/0.2)' }}
       >
         {won !== null ? (
           <BigButton onClick={() => onChange({ ...game, rounds: [] })}>{copy.board.rematch}</BigButton>
@@ -395,7 +427,7 @@ function BigButton({ onClick, children }: { onClick: () => void; children: React
     <button
       type="button"
       onClick={onClick}
-      className="w-full rounded-2xl py-4 font-heading text-[1.5rem] font-bold shadow-[0_4px_0_rgba(42,48,113,0.4)] transition active:translate-y-0.5"
+      className="w-full rounded-2xl py-4 font-heading text-[1.5rem] font-bold shadow-[0_4px_0_rgb(var(--f7-ink-rgb)/0.4)] transition active:translate-y-0.5"
       style={{ background: NAVY, color: PAGE }}
     >
       {children}
@@ -409,7 +441,7 @@ function History({ game }: { game: Game }) {
     <CardFace className="mt-6 overflow-x-auto">
       <table className="w-full border-collapse text-left font-mono text-meta tabular-nums">
         <thead>
-          <tr style={{ borderBottom: '1px solid rgba(42,48,113,0.2)' }}>
+          <tr style={{ borderBottom: '1px solid rgb(var(--f7-ink-rgb)/0.2)' }}>
             <th className="px-3 py-2 font-normal opacity-60">#</th>
             {game.players.map((p, i) => (
               <th key={p.id} className="px-3 py-2 font-semibold" style={{ color: NAVY, borderBottom: `3px solid ${seatColor(i)}` }}>
@@ -420,7 +452,7 @@ function History({ game }: { game: Game }) {
         </thead>
         <tbody>
           {game.rounds.map((r, i) => (
-            <tr key={i} style={{ borderBottom: '1px solid rgba(42,48,113,0.1)' }}>
+            <tr key={i} style={{ borderBottom: '1px solid rgb(var(--f7-ink-rgb)/0.1)' }}>
               <td className="px-3 py-2 opacity-50">{i + 1}</td>
               {game.players.map((p) => (
                 <td key={p.id} className="px-3 py-2">
@@ -469,7 +501,7 @@ function RoundEntry({
       className="fixed inset-0 z-40 flex h-[100dvh] flex-col"
       style={TABLE}
     >
-      <header className="flex shrink-0 items-center justify-between bg-[#2a3071]/10 px-4 py-3">
+      <header className="flex shrink-0 items-center justify-between bg-[rgb(var(--f7-ink-rgb)/0.1)] px-4 py-3">
         <h2 className="font-heading text-[1.375rem] font-bold" style={{ color: NAVY }}>
           {copy.entry.title}
         </h2>
@@ -521,12 +553,13 @@ function RoundEntry({
                             const count = e.numbers.filter((x) => x === n).length
                             const max = vengeance && n === 13 ? 2 : 1
                             const color = NUMBER_COLORS[n] ?? NAVY
+                            const on = count > 0
                             return (
                               <button
                                 key={n}
                                 type="button"
                                 disabled={e.busted}
-                                aria-pressed={count > 0}
+                                aria-pressed={on}
                                 aria-label={`${n}${count > 1 ? ' ×2' : ''}`}
                                 onClick={() =>
                                   update(p.id, (cur) => {
@@ -536,21 +569,25 @@ function RoundEntry({
                                   })
                                 }
                                 className={cn(
-                                  'relative aspect-[3/4] rounded-xl border-[3px] border-[#2a3071] font-heading text-[2rem] font-bold shadow-[0_3px_0_rgba(42,48,113,0.35)] transition disabled:opacity-30',
-                                  count > 0 ? '-translate-y-1 ring-4 ring-[#d4664f]' : 'opacity-45',
+                                  'relative aspect-[3/4] rounded-xl border-[3px] font-heading text-[2rem] font-bold transition duration-150 ease-out motion-reduce:transition-none disabled:opacity-30',
+                                  on
+                                    ? '-translate-y-1.5 border-[color:var(--f7-ink)] shadow-[0_8px_14px_-4px_rgb(var(--f7-ink-rgb)/0.55)]'
+                                    : 'border-dashed border-[rgb(var(--f7-ink-rgb)/0.35)] hover:border-[rgb(var(--f7-ink-rgb)/0.60)]',
                                 )}
-                                style={{
-                                  background: PAPER,
-                                  color,
-                                  WebkitTextStroke: `1.5px ${NAVY}`,
-                                  paintOrder: 'stroke fill',
-                                  boxShadow: `inset 5px 0 0 ${color}, inset -5px 0 0 ${color}, 0 3px 0 rgba(42,48,113,0.35)`,
-                                }}
+                                style={
+                                  on
+                                    ? { background: color, color: onColor(color) }
+                                    : { background: 'transparent', color: NAVY, opacity: 0.55 }
+                                }
                               >
                                 {n}
-                                {count > 1 ? (
-                                  <span className="absolute right-1 top-1 rounded-full bg-[#2a3071] px-1.5 font-mono text-micro text-[#fef8e0]" style={{ WebkitTextStroke: 0 }}>
-                                    ×2
+                                {on ? (
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full border-2 px-1 font-mono text-micro"
+                                    style={{ background: NAVY, borderColor: PAGE, color: PAGE }}
+                                  >
+                                    {count > 1 ? '×2' : <Check size={14} strokeWidth={3} />}
                                   </span>
                                 ) : null}
                               </button>
@@ -638,7 +675,7 @@ function RoundEntry({
         </ul>
       </div>
 
-      <div className="shrink-0 bg-[#2a3071]/10 px-4 py-3">
+      <div className="shrink-0 bg-[rgb(var(--f7-ink-rgb)/0.1)] px-4 py-3">
         <div className="mx-auto max-w-3xl">
           <BigButton onClick={() => onSave(deltas)}>{copy.entry.save}</BigButton>
         </div>
@@ -677,13 +714,31 @@ function ModChip({
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        'min-h-[44px] min-w-[52px] rounded-xl border-[3px] border-[#2a3071] px-3 font-heading text-[1.25rem] font-bold shadow-[0_3px_0_rgba(42,48,113,0.35)] transition disabled:opacity-30',
-        on ? '-translate-y-0.5 ring-4 ring-[#d4664f]' : 'opacity-55',
+        'inline-flex min-h-[44px] min-w-[56px] items-center justify-center gap-1.5 rounded-xl border-[3px] px-3 font-heading text-[1.25rem] font-bold transition duration-150 ease-out motion-reduce:transition-none disabled:opacity-30',
+        on
+          ? '-translate-y-0.5 border-[color:var(--f7-ink)] shadow-[0_6px_12px_-4px_rgb(var(--f7-ink-rgb)/0.55)]'
+          : 'border-dashed border-[rgb(var(--f7-ink-rgb)/0.35)] hover:border-[rgb(var(--f7-ink-rgb)/0.60)]',
       )}
-      style={{ background: on ? MODIFIER : PAPER, color: NAVY }}
+      style={on ? { background: MODIFIER, color: CARD_DARK } : { background: 'transparent', color: NAVY, opacity: 0.6 }}
     >
+      {on ? <Check aria-hidden="true" size={16} strokeWidth={3} /> : null}
       {children}
-      {badge !== undefined ? <span className="ml-1 font-mono text-micro">{badge}</span> : null}
+      {badge !== undefined ? <span className="font-mono text-micro">{badge}</span> : null}
     </button>
   )
+}
+
+/** Navy or cream, whichever reads better on a filled card of this color. */
+function onColor(hex: string): string {
+  const lum = (h: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) =>
+      v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4,
+    ) as [number, number, number]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const ratio = (a: string, b: string) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x) as [number, number]
+    return (hi + 0.05) / (lo + 0.05)
+  }
+  return ratio(hex, CARD_DARK) >= ratio(hex, CARD_LIGHT) ? CARD_DARK : CARD_LIGHT
 }

@@ -2,6 +2,7 @@ import type { Locale } from '../../domain/shared/locale'
 
 export interface Flip7Copy {
   back: string
+  theme: { toDark: string; toLight: string }
   title: string
   tagline: string
   modes: {
@@ -56,6 +57,7 @@ export interface Flip7Copy {
 
 const en: Flip7Copy = {
   back: 'All games',
+  theme: { toDark: 'Switch to dark mode', toLight: 'Switch to light mode' },
   title: 'Flip 7',
   tagline: 'Score keeper',
   modes: {
@@ -116,6 +118,7 @@ const en: Flip7Copy = {
 
 const es: Flip7Copy = {
   back: 'Todos los juegos',
+  theme: { toDark: 'Cambiar a modo oscuro', toLight: 'Cambiar a modo claro' },
   title: 'Flip 7',
   tagline: 'Marcador',
   modes: {

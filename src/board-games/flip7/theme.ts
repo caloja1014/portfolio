@@ -6,15 +6,37 @@ import type { CSSProperties } from 'react'
  * number's own color. Sampled from the Vengeance rulebook (p. 2). Scoped to
  * the game screens — the site's design tokens are untouched.
  */
-export const NAVY = '#2a3071'
-export const PAGE = '#fef8e0'
-export const PAPER = '#f5ecce'
-export const CORAL = '#d4664f'
-export const TEAL = '#2a9d9b'
+/* Semantic roles resolve to CSS variables so one tree serves both themes. */
+export const NAVY = 'var(--f7-ink)'
+export const PAGE = 'var(--f7-page)'
+export const PAPER = 'var(--f7-paper)'
+export const CORAL = 'var(--f7-coral)'
+export const TEAL = 'var(--f7-teal)'
 /** The score-modifier cards are orange-gold in the deck. */
-export const MODIFIER = '#e9a54a'
+export const MODIFIER = 'var(--f7-modifier)'
+
+/** Fixed (theme-independent) ink and light, for text sitting on a filled card color. */
+export const CARD_DARK = '#2a3071'
+export const CARD_LIGHT = '#fef8e0'
 
 export const TABLE: CSSProperties = { background: PAGE, color: NAVY }
+
+/** `ink(0.3)` → the theme's ink at 30% opacity, for hairlines and tints. */
+export const ink = (alpha: number) => `rgb(var(--f7-ink-rgb) / ${alpha})`
+export const page = (alpha: number) => `rgb(var(--f7-page-rgb) / ${alpha})`
+
+const LIGHT = `--f7-page:#fef8e0;--f7-page-rgb:254 248 224;--f7-paper:#f5ecce;--f7-ink:#2a3071;--f7-ink-rgb:42 48 113;--f7-coral:#d4664f;--f7-teal:#2a9d9b;--f7-modifier:#e9a54a;color-scheme:light;`
+const DARK = `--f7-page:#11132e;--f7-page-rgb:17 19 46;--f7-paper:#1e224e;--f7-ink:#fef8e0;--f7-ink-rgb:254 248 224;--f7-coral:#ee8a74;--f7-teal:#3dbdb8;--f7-modifier:#e9a54a;color-scheme:dark;`
+
+/**
+ * The two palettes. Light is the printed rulebook; dark keeps the same roles
+ * on a deep navy table with cream ink. `data-theme="system"` follows the OS;
+ * "light"/"dark" are the user's explicit choice.
+ */
+export const THEME_CSS =
+  `.f7-root{${LIGHT}}` +
+  `@media (prefers-color-scheme:dark){.f7-root:not([data-theme="light"]){${DARK}}}` +
+  `.f7-root[data-theme="dark"]{${DARK}}`
 
 /** The numeral color of each number card, 0–13. 0 is a rainbow card in the deck. */
 export const NUMBER_COLORS: Readonly<Record<number, string>> = {
