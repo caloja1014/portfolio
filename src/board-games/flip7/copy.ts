@@ -40,6 +40,7 @@ export interface Flip7Copy {
     title: string
     cancel: string
     save: string
+    next: (name: string) => string
     bust: string
     numbers: string
     modifiers: string
@@ -101,6 +102,7 @@ const en: Flip7Copy = {
     title: 'Score the round',
     cancel: 'Cancel',
     save: 'Save round',
+    next: (name) => `Next: ${name}`,
     bust: 'Bust',
     numbers: 'Number cards',
     modifiers: 'Modifier cards',
@@ -162,6 +164,7 @@ const es: Flip7Copy = {
     title: 'Anotar la ronda',
     cancel: 'Cancelar',
     save: 'Guardar ronda',
+    next: (name) => `Sigue: ${name}`,
     bust: 'Se pasó',
     numbers: 'Cartas numéricas',
     modifiers: 'Cartas modificadoras',

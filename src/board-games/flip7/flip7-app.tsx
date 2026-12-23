@@ -1,6 +1,6 @@
 import { Check, Moon, Plus, Sun, Trash2, Undo2, X } from 'lucide-react'
 import { useRouter } from 'next/router'
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 
 import { toLocale } from '../../domain/shared/locale'
 import { cn } from '../../presentation/lib/cn'
@@ -89,7 +89,7 @@ export function Flip7App() {
       actions={
         <>
           {game === null ? null : (
-            <span className="rounded-full px-3 py-0.5 font-semibold" style={{ background: NAVY, color: PAGE }}>
+            <span className="shrink-0 whitespace-nowrap rounded-full px-3 py-0.5 font-semibold" style={{ background: NAVY, color: PAGE }}>
               {copy.modes[game.mode].name}
               {game.brutal === true ? ` · ${copy.brutal.name}` : ''}
             </span>
@@ -99,7 +99,7 @@ export function Flip7App() {
             onClick={() => setThemeChoice(dark ? 'light' : 'dark')}
             aria-label={dark ? copy.theme.toLight : copy.theme.toDark}
             title={dark ? copy.theme.toLight : copy.theme.toDark}
-            className="flex h-9 w-9 items-center justify-center rounded-full opacity-80 hover:opacity-100"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full opacity-80 hover:opacity-100"
             style={{ border: `2px solid ${ink(0.35)}` }}
           >
             {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
@@ -167,7 +167,7 @@ function Setup({
       </div>
 
       <section aria-labelledby="mode-h">
-        <h2 id="mode-h" className={cn(label, 'opacity-70')}>
+        <h2 id="mode-h" className={cn(label, 'text-inherit opacity-70')}>
           {copy.setup.mode}
         </h2>
         <div role="radiogroup" aria-labelledby="mode-h" className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -227,7 +227,7 @@ function Setup({
       </section>
 
       <section aria-labelledby="players-h">
-        <h2 id="players-h" className={cn(label, 'opacity-70')}>
+        <h2 id="players-h" className={cn(label, 'text-inherit opacity-70')}>
           {copy.setup.players}
         </h2>
         <ul className="mt-3 flex flex-col gap-2">
@@ -261,7 +261,7 @@ function Setup({
           <button
             type="button"
             onClick={() => setNames([...names, ''])}
-            className={cn(label, 'mt-3 inline-flex items-center gap-2 opacity-70 hover:opacity-100')}
+            className={cn(label, 'mt-1 inline-flex min-h-[44px] items-center gap-2 opacity-70 hover:opacity-100')}
           >
             <Plus size={14} aria-hidden="true" /> {copy.setup.addPlayer}
           </button>
@@ -395,15 +395,15 @@ function Board({
         ) : (
           <BigButton onClick={() => setEntering(true)}>{copy.board.scoreRound}</BigButton>
         )}
-        <div className={cn(label, 'flex items-center justify-between opacity-70')}>
-          <button type="button" onClick={() => setShowHistory((v) => !v)} className="hover:opacity-100">
+        <div className={cn(label, 'flex flex-wrap items-center justify-between gap-x-4 opacity-70')}>
+          <button type="button" onClick={() => setShowHistory((v) => !v)} className="inline-flex min-h-[44px] items-center hover:opacity-100">
             {showHistory ? copy.board.hideHistory : copy.board.history}
           </button>
           <button
             type="button"
             disabled={game.rounds.length === 0}
             onClick={() => onChange({ ...game, rounds: game.rounds.slice(0, -1) })}
-            className="inline-flex items-center gap-1 hover:opacity-100 disabled:opacity-40"
+            className="inline-flex min-h-[44px] items-center gap-1 hover:opacity-100 disabled:opacity-40"
           >
             <Undo2 size={13} aria-hidden="true" /> {copy.board.undo}
           </button>
@@ -411,7 +411,7 @@ function Board({
             type="button"
             onClick={() => (confirmNew ? onChange(null) : setConfirmNew(true))}
             onBlur={() => setConfirmNew(false)}
-            className={cn('inline-flex items-center gap-1 hover:opacity-100', confirmNew && 'opacity-100')}
+            className={cn('inline-flex min-h-[44px] items-center gap-1 hover:opacity-100', confirmNew && 'opacity-100')}
           >
             <Trash2 size={13} aria-hidden="true" /> {confirmNew ? copy.board.confirmNew : copy.board.newGame}
           </button>
@@ -497,9 +497,19 @@ function RoundEntry({
   const [openId, setOpenId] = useState<string | null>(game.players[0]?.id ?? null)
   const vengeance = game.mode === 'vengeance'
   const brutal = game.brutal === true
+  const openIndex = game.players.findIndex((p) => p.id === openId)
+  const nextPlayer = game.players[openIndex + 1]
   const deltas = roundDeltas(game.players, entries, game.mode, brutal)
   const numbers = vengeance ? VENGEANCE_NUMBERS : NORMAL_NUMBERS
   const mods = vengeance ? VENGEANCE_MODS : NORMAL_MODS
+
+  // Bring the player you just opened to the top, so "Next" always lands on
+  // their cards without hunting for them.
+  useEffect(() => {
+    if (openId === null) return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById(`entry-${openId}`)?.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+  }, [openId])
 
   const update = (id: string, fn: (e: Entry) => Entry) =>
     setEntries((prev) => ({ ...prev, [id]: fn(prev[id] ?? emptyEntry()) }))
@@ -512,11 +522,11 @@ function RoundEntry({
       className="fixed inset-0 z-40 flex h-[100dvh] flex-col"
       style={TABLE}
     >
-      <header className="flex shrink-0 items-center justify-between bg-[rgb(var(--f7-ink-rgb)/0.1)] px-4 py-3">
+      <header className="flex shrink-0 items-center justify-between bg-[rgb(var(--f7-ink-rgb)/0.1)] px-4 py-1.5">
         <h2 className="font-heading text-[1.375rem] font-bold" style={{ color: NAVY }}>
           {copy.entry.title}
         </h2>
-        <button type="button" onClick={onCancel} className={cn(label, 'opacity-70 hover:opacity-100')}>
+        <button type="button" onClick={onCancel} className={cn(label, '-mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 opacity-70 hover:opacity-100')}>
           {copy.entry.cancel}
         </button>
       </header>
@@ -530,7 +540,7 @@ function RoundEntry({
             const score = deltas[p.id] ?? 0
             const empty = e.numbers.length === 0 && e.mods.length === 0 && !e.double && !e.halve
             return (
-              <li key={p.id}>
+              <li key={p.id} id={`entry-${p.id}`} className="scroll-mt-2">
                 <CardFace className="relative overflow-hidden pl-3">
                   <span aria-hidden="true" className="absolute inset-y-0 left-0 w-2.5" style={{ background: seatColor(seat) }} />
                   <button
@@ -559,7 +569,7 @@ function RoundEntry({
                         <p className="mb-2 font-mono text-micro lowercase opacity-60">
                           {copy.entry.numbers} — {copy.entry.tapHint}
                         </p>
-                        <div className="grid grid-cols-5 gap-2 sm:grid-cols-7">
+                        <div className="grid grid-cols-4 gap-2 min-[360px]:grid-cols-5 sm:grid-cols-7">
                           {numbers.map((n) => {
                             const count = e.numbers.filter((x) => x === n).length
                             const max = vengeance && n === 13 ? 2 : 1
@@ -687,8 +697,26 @@ function RoundEntry({
       </div>
 
       <div className="shrink-0 bg-[rgb(var(--f7-ink-rgb)/0.1)] px-4 py-3">
-        <div className="mx-auto max-w-3xl">
-          <BigButton onClick={() => onSave(deltas)}>{copy.entry.save}</BigButton>
+        <div className="mx-auto flex max-w-3xl gap-3">
+          {nextPlayer === undefined ? (
+            <BigButton onClick={() => onSave(deltas)}>{copy.entry.save}</BigButton>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => onSave(deltas)}
+                className="min-h-[56px] shrink-0 rounded-2xl border-[3px] px-4 font-heading text-[1.25rem] font-bold transition active:translate-y-0.5"
+                style={{ borderColor: NAVY, color: NAVY }}
+              >
+                {copy.entry.save}
+              </button>
+              <div className="min-w-0 flex-1">
+                <BigButton onClick={() => setOpenId(nextPlayer.id)}>
+                  <span className="block truncate px-1">{copy.entry.next(nextPlayer.name)}</span>
+                </BigButton>
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>
