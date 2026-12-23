@@ -84,16 +84,27 @@ export function Flip7App() {
       backLabel={copy.back}
       title={`${copy.title} · ${copy.tagline}`}
       style={TABLE}
+      className="f7-root"
+      theme={themeChoice}
       actions={
-        game === null ? null : (
-          <span
-            className="rounded-full px-3 py-0.5 font-semibold"
-            style={{ background: NAVY, color: PAPER }}
+        <>
+          {game === null ? null : (
+            <span className="rounded-full px-3 py-0.5 font-semibold" style={{ background: NAVY, color: PAGE }}>
+              {copy.modes[game.mode].name}
+              {game.brutal === true ? ` · ${copy.brutal.name}` : ''}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={() => setThemeChoice(dark ? 'light' : 'dark')}
+            aria-label={dark ? copy.theme.toLight : copy.theme.toDark}
+            title={dark ? copy.theme.toLight : copy.theme.toDark}
+            className="flex h-9 w-9 items-center justify-center rounded-full opacity-80 hover:opacity-100"
+            style={{ border: `2px solid ${ink(0.35)}` }}
           >
-            {copy.modes[game.mode].name}
-            {game.brutal === true ? ` · ${copy.brutal.name}` : ''}
-          </span>
-        )
+            {dark ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+          </button>
+        </>
       }
     >
       {!ready ? null : game === null ? (
