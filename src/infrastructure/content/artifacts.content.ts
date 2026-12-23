@@ -116,5 +116,51 @@ export const artifactsBoard: ArtifactsBoard = {
       featured: true,
       published: true,
     },
+    {
+      id: artifactId('calculadora-indemnizacion-liquidacion'),
+      slug: 'calculadora-indemnizacion-liquidacion',
+      component: 'calculadora-indemnizacion',
+      title: {
+        'en-US': 'Severance & Final Pay Calculator (Ecuador)',
+        'es-ES': 'Calculadora de Indemnización y Liquidación (Ecuador)',
+      },
+      summary: {
+        'en-US':
+          "Estimates what an employee is owed in Ecuador when a job ends: dismissal indemnity, the 25% desahucio bonus, and the final pay (pending salary, 13th and 14th salaries, vacation, reserve fund).",
+        'es-ES':
+          'Estima cuánto te corresponde en Ecuador al terminar un trabajo: indemnización por despido, bonificación por desahucio del 25% y la liquidación (sueldo pendiente, décimos, vacaciones y fondo de reserva).',
+      },
+      description: {
+        'en-US': [
+          'Pick how the job ends — dismissal without cause, ineffective dismissal, business closure, mutual agreement, resignation with notice, simple resignation, visto bueno or end of contract — and enter your last monthly pay and your start and end dates. The calculator shows which rights apply to that exit and what each is worth.',
+          'It applies the Labour Code rules: Art. 188 indemnity (3 months up to 3 years of service, then one month per year, capped at 25, with a part-year counted as a full year), the Art. 185 bonus of 25% of the last monthly pay per year of service, and the final pay with the 2026 minimum wage of USD 482 for the 14th salary.',
+          'The tool is in Spanish. The rules were checked against the Labour Code text (codification 2005-017, last reform included June 2020); later reforms are not reviewed. The figures are estimates, not legal advice.',
+        ],
+        'es-ES': [
+          'Elige cómo termina la relación —despido intempestivo, despido ineficaz, cierre del negocio, mutuo acuerdo, renuncia con desahucio, renuncia simple, visto bueno o fin de contrato— e ingresa tu última remuneración y las fechas de ingreso y salida. La calculadora muestra qué derechos aplican a esa salida y cuánto vale cada uno.',
+          'Aplica las reglas del Código del Trabajo según el texto del Código del Trabajo: indemnización del Art. 188 (3 remuneraciones hasta 3 años y luego una por año, con tope de 25 y la fracción contada como año), bonificación del Art. 185 del 25% de la última remuneración por año de servicio, y la liquidación con el SBU 2026 de USD 482 para el décimo cuarto.',
+          'Contrastada con el texto del Código del Trabajo (codificación 2005-017, última reforma incluida: junio 2020); las reformas posteriores no están revisadas. Los valores son referenciales y no constituyen asesoría legal.',
+        ],
+      },
+      howItWorks: {
+        'en-US': [
+          'Choose how the employment ends; the note under the selector says which payments apply.',
+          'Enter your last monthly remuneration (salary plus habitual overtime and commissions) and the start and end dates.',
+          'Say whether you already receive the 13th and 14th salaries monthly, how you receive the reserve fund, and how many vacation days you have already taken.',
+          'Read the total, the indemnities for the type of exit, and the final pay line by line.',
+        ],
+        'es-ES': [
+          'Elige cómo termina la relación laboral; la nota bajo el selector indica qué pagos aplican.',
+          'Ingresa tu última remuneración mensual (sueldo más horas extras y comisiones habituales) y las fechas de ingreso y salida.',
+          'Indica si ya recibes el décimo tercero y cuarto mensualizados, cómo recibes el fondo de reserva y cuántos días de vacaciones ya tomaste.',
+          'Lee el total, las indemnizaciones según la forma de salida y la liquidación línea por línea.',
+        ],
+      },
+      kind: 'calculator',
+      tags: ['labour', 'ecuador', 'react'],
+      publishedAt: '2026-12-23',
+      featured: false,
+      published: true,
+    },
   ],
 }

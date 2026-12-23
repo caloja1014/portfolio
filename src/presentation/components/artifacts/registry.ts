@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 
 import { CalculadoraCredito } from './embeds/calculadora-credito'
+import { CalculadoraIndemnizacion } from './embeds/calculadora-indemnizacion'
 import { CalculadoraIR } from './embeds/calculadora-ir'
 
 /**
@@ -12,4 +13,5 @@ import { CalculadoraIR } from './embeds/calculadora-ir'
 export const ARTIFACT_COMPONENTS: Readonly<Record<string, ComponentType>> = {
   'calculadora-credito': CalculadoraCredito,
   'calculadora-ir': CalculadoraIR,
+  'calculadora-indemnizacion': CalculadoraIndemnizacion,
 }
