@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 
+import { NumberField } from './number-field'
+
 // Tabla IR personas naturales Ecuador 2026 (Resolucion NAC-DGERCGC25-00000043)
 const TABLA = [
   { desde: 0, hasta: 12208, base: 0, pct: 0 },
@@ -60,15 +62,14 @@ export function CalculadoraIR() {
   const [editandoMeses, setEditandoMeses] = useState(false)
   const [modalidadFR, setModalidadFR] = useState<ModalidadFR>('mensualizado')
 
-  const aplicarBase = (val: string) => {
-    const v = parseFloat(val) || 0
+  const aplicarBase = (v: number) => {
     setSueldoBase(v)
     setSueldos(Array(12).fill(v))
   }
 
-  const cambiarMes = (i: number, val: string) => {
+  const cambiarMes = (i: number, val: number) => {
     const nuevo = [...sueldos]
-    nuevo[i] = parseFloat(val) || 0
+    nuevo[i] = val
     setSueldos(nuevo)
   }
 
@@ -158,20 +159,18 @@ export function CalculadoraIR() {
 
       <div style={{ background: '#f7f7f8', borderRadius: 12, padding: 16, marginTop: 12 }}>
         <label style={{ fontSize: 13, fontWeight: 600, display: 'block' }}>Sueldo bruto mensual (USD)</label>
-        <input
-          type="number"
+        <NumberField
           value={sueldoBase}
-          onChange={(e) => aplicarBase(e.target.value)}
+          onChange={aplicarBase}
           style={{ width: '100%', padding: 10, fontSize: 16, borderRadius: 8, border: '1px solid #ccc', marginTop: 4, boxSizing: 'border-box' }}
         />
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginTop: 12 }}>
           <div>
             <label style={{ fontSize: 13, fontWeight: 600, display: 'block' }}>Gastos personales (anual, USD)</label>
-            <input
-              type="number"
+            <NumberField
               value={gastosPersonales}
-              onChange={(e) => setGastosPersonales(parseFloat(e.target.value) || 0)}
+              onChange={setGastosPersonales}
               style={{ width: '100%', padding: 10, fontSize: 15, borderRadius: 8, border: '1px solid #ccc', marginTop: 4, boxSizing: 'border-box' }}
             />
           </div>
@@ -258,10 +257,9 @@ export function CalculadoraIR() {
             {sueldos.map((s, i) => (
               <div key={MESES[i]} style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                 <span style={{ fontSize: 12, fontWeight: 600 }}>{MESES[i]}</span>
-                <input
-                  type="number"
+                <NumberField
                   value={s}
-                  onChange={(e) => cambiarMes(i, e.target.value)}
+                  onChange={(v) => cambiarMes(i, v)}
                   style={{ padding: 6, borderRadius: 6, border: '1px solid #ccc', fontSize: 13 }}
                 />
                 <button

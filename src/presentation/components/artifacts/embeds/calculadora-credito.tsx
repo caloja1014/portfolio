@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
 
+import { NumberField } from './number-field'
+
 const COLORS = {
   navy: '#0C1F3F',
   teal: '#0D6E5A',
@@ -142,13 +144,12 @@ function SliderInput({
         </label>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
           {prefix && <span style={{ fontSize: 14, color: COLORS.textSecondary }}>{prefix}</span>}
-          <input
-            type="number"
+          <NumberField
             value={value}
             min={min}
             max={max}
             step={step}
-            onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
+            onChange={onChange}
             style={{
               width: 90,
               padding: '4px 8px',
