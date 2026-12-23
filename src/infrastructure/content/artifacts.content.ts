@@ -8,7 +8,7 @@ import { artifactId } from '../../domain/shared/identifier'
  * `src/presentation/components/artifacts/embeds`, keyed by `component` into
  * the registry at `src/presentation/components/artifacts/registry.ts`.
  *
- * Both calculators are Ecuador-specific financial tools and stay in Spanish
+ * The calculators are Ecuador-specific financial tools and stay in Spanish
  * regardless of site locale — the labels are Ecuadorian tax and banking
  * vocabulary (SRI, IESS, "cuota") that a translation would only make less
  * precise. The page chrome around them (title, summary, description) is
@@ -160,6 +160,54 @@ export const artifactsBoard: ArtifactsBoard = {
       tags: ['labour', 'ecuador', 'react'],
       publishedAt: '2026-12-23',
       featured: false,
+      published: true,
+    },
+    {
+      id: artifactId('simulador-hipotecario'),
+      slug: 'simulador-hipotecario',
+      component: 'simulador-hipotecario',
+      title: {
+        'en-US': 'Mortgage Simulator (Ecuador)',
+        'es-ES': 'Simulador de Crédito Hipotecario (Ecuador)',
+      },
+      summary: {
+        'en-US':
+          'Estimates a home loan in Ecuador with everything that goes into it — insurance, legal costs, a rate that readjusts — and compares the same loan across banks, BIESS, mutualistas and cooperatives.',
+        'es-ES':
+          'Estima un crédito hipotecario en Ecuador con todo lo que lleva dentro —seguros, gastos legales, una tasa que se reajusta— y compara el mismo préstamo en bancos, BIESS, mutualistas y cooperativas.',
+      },
+      description: {
+        'en-US': [
+          'Move the sliders for the home value, the share you finance, the term and the rate, and also for each insurance (credit life, fire and earthquake, unemployment) and the legal costs. The simulator returns the monthly installment with insurance, the total interest, the effective cost and the net income you would need.',
+          'Insurance can be paid monthly or prepaid for the whole term inside the loan, and legal costs can be financed or paid in cash: two choices that make bank offers hard to compare by their installment alone. It also shows what happens if the rate readjusts after the first years, or if you pay extra every month.',
+          'The comparison covers 26 options with rates published for November and December 2026, each linked to its source. Where a lender does not publish a figure, the tool says so and uses an estimate. The tool is in Spanish; the figures are estimates, not a credit offer.',
+        ],
+        'es-ES': [
+          'Mueve las barras del valor de la vivienda, el porcentaje que financias, el plazo y la tasa, y también las de cada seguro (desgravamen, incendio y terremoto, desempleo) y los gastos legales. El simulador devuelve la cuota mensual con seguros, el interés total, el costo efectivo y el ingreso neto que necesitarías.',
+          'Los seguros se pueden pagar cada mes o por adelantado dentro del préstamo, y los gastos legales se pueden financiar o pagar en efectivo: dos decisiones que hacen difícil comparar ofertas solo por la cuota. También muestra qué pasa si la tasa se reajusta después de los primeros años o si abonas un extra cada mes.',
+          'La comparación cubre 26 opciones con tasas publicadas para noviembre y diciembre de 2026, cada una con enlace a su fuente. Cuando una entidad no publica un dato, la herramienta lo dice y usa una estimación. Los valores son referenciales y no constituyen una oferta de crédito.',
+        ],
+      },
+      howItWorks: {
+        'en-US': [
+          'Start from an example — private bank, BIESS or VIP housing — or go straight to the sliders. Every slider also takes a typed value.',
+          "Set the insurance: load a lender's published rates or move each percentage yourself, and say whether it covers one or two borrowers.",
+          'Set the legal costs and whether the bank adds them to the loan or you pay them in cash.',
+          'If your rate is fixed only for the first years, enter how many and the rate you expect afterwards.',
+          'Read the installment, the yearly chart and the amortization table, then compare lenders and press "Usar" to load the conditions of one of them.',
+        ],
+        'es-ES': [
+          'Empieza con un ejemplo —banco privado, BIESS o vivienda VIP— o ve directo a las barras. Cada barra también acepta un valor escrito.',
+          'Define los seguros: carga las tasas que publica una entidad o mueve cada porcentaje, e indica si cubren a uno o dos deudores.',
+          'Define los gastos legales y si el banco los suma al préstamo o los pagas en efectivo.',
+          'Si tu tasa es fija solo los primeros años, ingresa cuántos y la tasa que esperas después.',
+          'Lee la cuota, el gráfico anual y la tabla de amortización; luego compara entidades y presiona «Usar» para cargar las condiciones de una de ellas.',
+        ],
+      },
+      kind: 'calculator',
+      tags: ['finance', 'mortgage', 'ecuador', 'react'],
+      publishedAt: '2026-12-23',
+      featured: true,
       published: true,
     },
   ],

@@ -1,0 +1,675 @@
+/*
+ * The simulator brings its own light surface, like the other artifacts. It
+ * lays out by the width of its own column (container queries), not the
+ * window's: beside the "How it works" panel the two are far apart.
+ */
+.raiz {
+  --papel: #ffffff;
+  --tinta: #14201d;
+  --suave: #4b5a57;
+  --linea: #d3dbd9;
+  --marca: #0d6e5a;
+  --marca-tinte: #eaf4f1;
+  --alerta: #a3200d;
+  /* Capital, interest, insurance: checked for colour-blind separation on white. */
+  --capital: #00809b;
+  --interes: #c2410c;
+  --seguros: #6d5bd0;
+
+  container-type: inline-size;
+  color-scheme: light;
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: 16px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.raiz *,
+.raiz *::before {
+  min-width: 0;
+}
+
+.raiz h2,
+.raiz h3,
+.raiz h4 {
+  color: inherit;
+}
+
+.raiz h4 {
+  font-family: var(--font-body);
+  font-size: 17px;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.raiz p {
+  max-width: 68ch;
+}
+
+.raiz small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--suave);
+}
+
+.raiz a,
+.raiz a:hover {
+  color: var(--marca);
+  text-decoration: underline;
+}
+
+.raiz :focus-visible {
+  outline: 3px solid var(--interes);
+  outline-offset: 2px;
+}
+
+.raiz button,
+.raiz select {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.raiz button:hover,
+.raiz select:hover {
+  border-color: var(--marca);
+}
+
+.portada,
+.banda {
+  padding: clamp(28px, 4cqi, 52px) max(4cqi, 16px);
+}
+
+.portada {
+  background: var(--marca);
+  color: #ffffff;
+}
+
+.portada h2 {
+  font-size: clamp(32px, 5cqi, 48px);
+  line-height: 1.05;
+}
+
+.portada p {
+  margin-top: 10px;
+}
+
+.portada p:empty {
+  display: none;
+}
+
+.portada .fila {
+  margin-top: 18px;
+}
+
+.portada button {
+  border-color: #a9d3c8;
+  background: transparent;
+  color: #ffffff;
+}
+
+.portada button:hover {
+  border-color: #ffffff;
+}
+
+.portada button[aria-pressed='true'] {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: var(--marca);
+}
+
+.portada :focus-visible {
+  outline-color: #ffffff;
+}
+
+.tinte {
+  background: var(--marca-tinte);
+}
+
+.titulo {
+  max-width: 24em;
+  font-size: clamp(26px, 3.6cqi, 36px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.titulo + p {
+  margin: 10px 0 14px;
+}
+
+.subtitulo {
+  margin-top: 20px;
+}
+
+h3.subtitulo {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* — the controls — */
+
+.herramienta {
+  display: grid;
+  gap: clamp(28px, 5cqi, 56px);
+}
+
+.raiz fieldset {
+  margin-bottom: 26px;
+  border-top: 2px solid var(--tinta);
+}
+
+/* Floated so the legend sits under the rule instead of on it. */
+.raiz legend {
+  float: left;
+  width: 100%;
+  padding: 12px 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.raiz legend + * {
+  clear: both;
+}
+
+.control {
+  padding: 8px 0 10px;
+}
+
+.control + .control {
+  border-top: 1px solid var(--linea);
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cabecera label {
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.campo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  color: var(--suave);
+}
+
+.campo input {
+  width: 7em;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+  appearance: textfield;
+}
+
+.campo input::-webkit-inner-spin-button,
+.campo input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.ayuda {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--suave);
+}
+
+.ayuda[data-alerta] {
+  color: var(--alerta);
+  font-weight: 500;
+}
+
+.prestamo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.control input[type='range'] {
+  --color: var(--capital);
+
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.deSeguros .control input[type='range'] {
+  --color: var(--seguros);
+}
+
+.control input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--color) var(--avance), var(--linea) var(--avance));
+}
+
+.control input[type='range']::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--color) var(--avance), var(--linea) var(--avance));
+}
+
+.control input[type='range']::-webkit-slider-thumb {
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border: 3px solid var(--papel);
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 0 1px var(--color);
+  appearance: none;
+}
+
+.control input[type='range']::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--papel);
+  border-radius: 50%;
+  background: var(--color);
+  box-shadow: 0 0 0 1px var(--color);
+}
+
+.selector {
+  display: grid;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.selector select {
+  width: 100%;
+}
+
+.casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.casilla input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--marca);
+}
+
+.casillas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 18px 0 8px;
+}
+
+/* — the result — */
+
+.cuota {
+  display: block;
+  margin: 2px 0 14px;
+  font-family: var(--font-heading);
+  font-size: clamp(52px, 10cqi, 88px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.segmentos {
+  display: flex;
+  gap: 2px;
+  height: 34px;
+}
+
+.segmentos i {
+  min-width: 2px;
+  border-radius: 2px;
+}
+
+.cifras {
+  display: grid;
+  gap: 0 40px;
+  margin-top: 6px;
+}
+
+.cifras dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+.cifras dt {
+  color: var(--suave);
+}
+
+.cifras dd {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.muestra::before,
+.leyenda span::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--k);
+}
+
+.veredicto {
+  margin-top: 12px;
+  font-size: 18px;
+}
+
+.grafico {
+  margin-top: 28px;
+}
+
+.grafico figcaption {
+  font-weight: 600;
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 6px 0 4px;
+  font-size: 14px;
+  color: var(--suave);
+}
+
+.lienzo {
+  position: relative;
+}
+
+.lienzo svg {
+  display: block;
+  width: 100%;
+  height: 250px;
+  overflow: visible;
+}
+
+.lienzo text {
+  font-size: 13px;
+  fill: var(--suave);
+}
+
+.detalle {
+  position: absolute;
+  top: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  background: var(--papel);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
+  font-size: 14px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.detalle[hidden] {
+  display: none;
+}
+
+.detalle dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.detalle dd {
+  font-weight: 600;
+}
+
+.raiz details {
+  margin-top: 18px;
+  border-top: 1px solid var(--linea);
+}
+
+.raiz summary {
+  min-height: 44px;
+  padding: 12px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.desplazable {
+  max-height: 460px;
+  margin-top: 10px;
+  overflow: auto;
+}
+
+.desplazable table {
+  width: 100%;
+  min-width: 680px;
+  font-size: 14px;
+}
+
+.desplazable th,
+.desplazable td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--linea);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.desplazable th {
+  position: sticky;
+  top: 0;
+  background: var(--papel);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--tinta);
+}
+
+/* — the lenders — */
+
+.ofertas {
+  margin-top: 18px;
+}
+
+.oferta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--linea);
+}
+
+.monto {
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.monto small {
+  font-weight: 400;
+}
+
+.pista {
+  display: flex;
+  order: 3;
+  grid-column: 1 / -1;
+  height: 22px;
+}
+
+.pista i {
+  border-radius: 0 3px 3px 0;
+  background: var(--capital);
+}
+
+.pista i + i {
+  margin-left: 2px;
+  opacity: 0.32;
+}
+
+.oferta[data-mejor] .pista i {
+  background: var(--interes);
+}
+
+.oferta button {
+  order: 4;
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.raiz .aclaracion {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--suave);
+}
+
+.lista {
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.columnas,
+.notas {
+  display: grid;
+  gap: clamp(24px, 4cqi, 48px);
+}
+
+.barraMonto {
+  display: grid;
+  grid-template-columns: 7.6em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+}
+
+.barraMonto i {
+  height: 20px;
+  border-radius: 0 3px 3px 0;
+  background: var(--k, var(--capital));
+}
+
+.notas {
+  margin-top: 24px;
+}
+
+.notas p {
+  margin-top: 4px;
+}
+
+.fuentes {
+  padding-bottom: 88px;
+  background: var(--marca);
+  color: #ffffff;
+}
+
+.raiz .fuentes a {
+  color: #ffffff;
+}
+
+.fuentes .lista {
+  columns: 2 300px;
+  column-gap: 48px;
+  margin: 18px 0;
+}
+
+.fuentes li {
+  margin-bottom: 6px;
+  break-inside: avoid;
+}
+
+/*
+ * The installment, kept in sight while the sliders are being moved. A
+ * zero-height sticky line at the bottom of whichever ancestor scrolls (the
+ * tool's column on a wide screen, the page on a phone), so it takes no room.
+ */
+.flotante {
+  position: sticky;
+  z-index: 5;
+  bottom: 0;
+  height: 0;
+}
+
+.flotante[hidden] {
+  display: none;
+}
+
+.flotante > div {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #a9d3c8;
+  background: var(--marca);
+  color: #ffffff;
+}
+
+.flotante strong {
+  font-size: 21px;
+  font-weight: 600;
+}
+
+@container (min-width: 680px) {
+  .herramienta {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .columnas,
+  .notas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@container (min-width: 1000px) {
+  .cifras {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .oferta {
+    grid-template-columns: minmax(0, 23em) minmax(0, 1fr) 9.5em auto;
+  }
+
+  .pista,
+  .oferta button {
+    order: 0;
+    grid-column: auto;
+  }
+}
