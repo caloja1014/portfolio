@@ -36,7 +36,18 @@ const DARK = `--f7-page:#11132e;--f7-page-rgb:17 19 46;--f7-paper:#1e224e;--f7-i
 export const THEME_CSS =
   `.f7-root{${LIGHT}}` +
   `@media (prefers-color-scheme:dark){.f7-root:not([data-theme="light"]){${DARK}}}` +
-  `.f7-root[data-theme="dark"]{${DARK}}`
+  `.f7-root[data-theme="dark"]{${DARK}}` +
+  // A returning player has a saved game: keep the (server-rendered) setup screen
+  // from flashing before hydration swaps in their board. Crawlers and new
+  // players never have the flag, so they always get the full page.
+  `html[data-f7-saved] .f7-setup{visibility:hidden}`
+
+/**
+ * Runs before first paint. Mirrors `isStore` + "has a game" from `store.ts`;
+ * if storage is blocked or the value is odd, it does nothing and the setup
+ * simply shows.
+ */
+export const SAVED_GAME_SCRIPT = `try{var s=JSON.parse(localStorage.getItem('board-games:flip7:v1')||'null');if(s&&s.version===1&&Array.isArray(s.roster)&&s.game)document.documentElement.setAttribute('data-f7-saved','')}catch(e){}`
 
 /** The numeral color of each number card, 0–13. 0 is a rainbow card in the deck. */
 export const NUMBER_COLORS: Readonly<Record<number, string>> = {

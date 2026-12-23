@@ -107,8 +107,9 @@ export function Flip7App() {
         </>
       }
     >
-      {!ready ? null : game === null ? (
-        <Setup copy={copy} store={store} onStart={startGame} />
+      {game === null ? (
+        // Keyed on `ready` so the form re-initialises from the loaded roster.
+        <Setup key={String(ready)} copy={copy} store={store} onStart={startGame} />
       ) : (
         <Board key={game.players.map((p) => p.id).join()} copy={copy} game={game} onChange={setGame} />
       )}
@@ -159,7 +160,7 @@ function Setup({
   const canStart = cleaned.length >= 2
 
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col gap-8 px-5 py-8">
+    <div className="f7-setup mx-auto flex min-h-full w-full max-w-2xl flex-col gap-8 px-5 py-8">
       <div className="text-center">
         <h1 className="font-heading text-[3.5rem] font-bold leading-none" style={{ color: NAVY }}>
           Flip <span className="rounded-lg px-2" style={{ background: CORAL, color: PAGE }}>7</span>
@@ -297,6 +298,17 @@ function Setup({
         </button>
         <p className="text-center font-mono text-micro lowercase opacity-60">{copy.setup.local}</p>
       </div>
+
+      <section aria-labelledby="about-h" className="border-t-2 pt-6" style={{ borderColor: ink(0.2) }}>
+        <h2 id="about-h" className="font-heading text-[1.375rem] font-bold text-inherit">
+          {copy.seo.aboutTitle}
+        </h2>
+        <div className="mt-2 flex flex-col gap-3 text-body opacity-80">
+          {copy.seo.about.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

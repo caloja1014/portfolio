@@ -1,4 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
+
+/** `useLayoutEffect` warns during server rendering; there it is a no-op anyway. */
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /**
  * State that lives in `localStorage` and nowhere else — nothing here ever
@@ -10,20 +13,19 @@ export function useLocalState<T>(key: string, initial: T, isValid: (v: unknown) 
   const [value, setValue] = useState<T>(initial)
   const [ready, setReady] = useState(false)
 
-  useEffect(() => {
+  // Layout effect: the saved value is applied before the first paint, so a
+  // returning player never sees the empty setup flash before their game.
+  useIsomorphicLayoutEffect(() => {
     try {
       const raw = window.localStorage.getItem(key)
       if (raw !== null) {
         const parsed: unknown = JSON.parse(raw)
-        // Loading the saved value is syncing with an external system (storage).
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (isValid(parsed)) setValue(parsed)
       }
     } catch {
       // Corrupt or blocked storage: start fresh rather than crash.
     }
     setReady(true)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
 
   const update = useCallback(
