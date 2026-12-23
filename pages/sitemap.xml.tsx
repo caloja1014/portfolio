@@ -5,7 +5,7 @@ import { getArtifactPage } from '@/src/infrastructure/container'
 import { SITE_ORIGIN } from '@/src/infrastructure/content/site.content'
 import { localePageUrl } from '@/src/presentation/lib/locale-urls'
 
-const STATIC_PATHS = ['/', '/links', '/artifacts']
+const STATIC_PATHS = ['/', '/links', '/artifacts', '/board-games', '/board-games/flip7']
 
 function urlEntry(path: string): string {
   const alternates = LOCALES.map(

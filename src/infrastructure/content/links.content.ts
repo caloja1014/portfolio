@@ -37,6 +37,18 @@ export const linksBoard: LinksBoard = {
       published: true,
     },
     {
+      id: profileLinkId('board-games'),
+      kind: 'website',
+      label: { 'en-US': 'Board games', 'es-ES': 'Juegos de mesa' },
+      description: {
+        'en-US': 'Score keepers for the games on my table.',
+        'es-ES': 'Marcadores para los juegos de mi mesa.',
+      },
+      handle: null,
+      href: sameUrlInEveryLocale('/board-games'),
+      published: true,
+    },
+    {
       id: profileLinkId('linkedin'),
       kind: 'linkedin',
       label: { 'en-US': 'LinkedIn', 'es-ES': 'LinkedIn' },
