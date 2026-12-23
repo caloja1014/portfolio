@@ -40,16 +40,17 @@ export interface Flip7Copy {
     cancel: string
     save: string
     bust: string
-    cards: string
-    bonus: string
-    penalty: string
-    double: string
-    halve: string
-    zero: string
+    numbers: string
+    modifiers: string
+    tapHint: string
     flip7: string
+    flip7Bonus: string
     steal: string
     takeBonus: string
-    scores: string
+    double: string
+    halve: string
+    busted: string
+    empty: string
   }
 }
 
@@ -99,16 +100,17 @@ const en: Flip7Copy = {
     cancel: 'Cancel',
     save: 'Save round',
     bust: 'Bust',
-    cards: 'Number cards',
-    bonus: 'Modifiers',
-    penalty: 'Modifiers (−)',
-    double: '×2',
-    halve: '÷2',
-    zero: 'The Zero',
-    flip7: 'Flip 7',
+    numbers: 'Number cards',
+    modifiers: 'Modifier cards',
+    tapHint: 'Tap the cards in their line. Tap again to remove.',
+    flip7: 'Flip 7!',
+    flip7Bonus: '+15 bonus',
     steal: 'Flip 7 effect',
     takeBonus: '+15 for me',
-    scores: 'Scores',
+    double: '×2',
+    halve: '÷2',
+    busted: 'Busted — 0 points',
+    empty: 'No cards yet',
   },
 }
 
@@ -158,16 +160,17 @@ const es: Flip7Copy = {
     cancel: 'Cancelar',
     save: 'Guardar ronda',
     bust: 'Se pasó',
-    cards: 'Cartas numéricas',
-    bonus: 'Modificadores',
-    penalty: 'Modificadores (−)',
-    double: '×2',
-    halve: '÷2',
-    zero: 'El Cero',
-    flip7: 'Flip 7',
+    numbers: 'Cartas numéricas',
+    modifiers: 'Cartas modificadoras',
+    tapHint: 'Toca las cartas de su fila. Toca otra vez para quitar.',
+    flip7: '¡Flip 7!',
+    flip7Bonus: '+15 de bono',
     steal: 'Efecto del Flip 7',
     takeBonus: '+15 para mí',
-    scores: 'Puntajes',
+    double: '×2',
+    halve: '÷2',
+    busted: 'Se pasó — 0 puntos',
+    empty: 'Sin cartas',
   },
 }
 

@@ -19,19 +19,32 @@ export interface Player {
   readonly name: string
 }
 
+/**
+ * What one player holds at the end of a round, as the cards themselves. The
+ * score is derived from these, never typed in.
+ */
 export interface Entry {
   busted: boolean
-  /** Sum of the number cards in the player's row. */
-  cards: number
-  /** Net of modifier cards: positive in Normal, negative in Vengeance. */
-  bonus: number
-  /** The ×2 modifier card: doubles the number-card sum, before additive modifiers. */
+  /** Number cards in the line. Only Lucky 13 may appear twice (Vengeance). */
+  numbers: number[]
+  /** Additive modifier cards: +2…+10 in Normal, −2…−10 in Vengeance. */
+  mods: number[]
+  /** The ×2 card (Normal). */
   double: boolean
+  /** The ÷2 card (Vengeance). */
   halve: boolean
-  zero: boolean
-  flip7: boolean
-  /** Vengeance Flip 7: the player to dock 15 from instead of scoring it. */
+  /** Brutal Flip 7: the player to dock 15 from instead of scoring it. */
   stealFrom: string | null
+}
+
+export const NORMAL_NUMBERS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const
+export const VENGEANCE_NUMBERS = [...NORMAL_NUMBERS, 13] as const
+export const NORMAL_MODS = [2, 4, 6, 8, 10] as const
+export const VENGEANCE_MODS = [-2, -4, -6, -8, -10] as const
+
+/** Seven different Number cards ends the round and scores the bonus. */
+export function isFlip7(entry: Entry): boolean {
+  return !entry.busted && new Set(entry.numbers).size >= 7
 }
 
 export interface Round {
@@ -48,21 +61,24 @@ export interface Game {
 }
 
 export function emptyEntry(): Entry {
-  return { busted: false, cards: 0, bonus: 0, double: false, halve: false, zero: false, flip7: false, stealFrom: null }
+  return { busted: false, numbers: [], mods: [], double: false, halve: false, stealFrom: null }
 }
 
 /** What an entry scores for its own player, before any steal lands on others. */
 export function scoreEntry(entry: Entry, mode: Mode, brutal = false): number {
   if (entry.busted) return 0
   const vengeance = mode === 'vengeance'
-  const steals = vengeance && brutal && entry.stealFrom !== null
-  let score = entry.cards
+  const flip7 = isFlip7(entry)
+  const steals = vengeance && brutal && flip7 && entry.stealFrom !== null
+  let score = entry.numbers.reduce((a, n) => a + n, 0)
   if (!vengeance && entry.double) score *= 2
   if (vengeance && entry.halve) score = Math.floor(score / 2)
-  score += entry.bonus
+  score += entry.mods.reduce((a, n) => a + n, 0)
   if (!brutal) score = Math.max(0, score)
-  if (vengeance && entry.zero && !entry.flip7) score = 0
-  if (entry.flip7 && !steals) score += FLIP_7_BONUS
+  // The Zero is the 0 card in a Vengeance deck: the round is worth nothing
+  // unless it completes a Flip 7.
+  if (vengeance && entry.numbers.includes(0) && !flip7) score = 0
+  if (flip7 && !steals) score += FLIP_7_BONUS
   return score
 }
 
@@ -78,7 +94,7 @@ export function roundDeltas(
     const entry = entries[p.id]
     if (entry === undefined) continue
     deltas[p.id] = (deltas[p.id] ?? 0) + scoreEntry(entry, mode, brutal)
-    if (mode === 'vengeance' && brutal && entry.flip7 && !entry.busted && entry.stealFrom !== null) {
+    if (mode === 'vengeance' && brutal && isFlip7(entry) && entry.stealFrom !== null) {
       const victim = entry.stealFrom
       if (victim in deltas) deltas[victim] = (deltas[victim] ?? 0) - FLIP_7_BONUS
     }
