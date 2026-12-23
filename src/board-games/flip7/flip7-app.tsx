@@ -27,12 +27,13 @@ export function Flip7App() {
   const copy = FLIP7_COPY[toLocale(router.locale)]
   const [store, setStore, ready] = useLocalState<Flip7Store>(STORE_KEY, EMPTY_STORE, isStore)
 
-  const startGame = (mode: Mode, names: string[], target: number) =>
+  const startGame = (mode: Mode, brutal: boolean, names: string[], target: number) =>
     setStore({
       ...store,
       roster: names,
       lastMode: mode,
-      game: newGame(mode, names, target),
+      lastBrutal: brutal,
+      game: newGame(mode, brutal, names, target),
     })
   const setGame = (game: Game | null) => setStore((s) => ({ ...s, game }))
 
@@ -47,6 +48,7 @@ export function Flip7App() {
         game === null ? null : (
           <span className="border border-frame px-2 py-0.5 text-ink">
             {copy.modes[game.mode].name}
+            {game.brutal === true ? ` · ${copy.brutal.name}` : ''}
           </span>
         )
       }
@@ -69,9 +71,10 @@ function Setup({
 }: {
   copy: Flip7Copy
   store: Flip7Store
-  onStart: (mode: Mode, names: string[], target: number) => void
+  onStart: (mode: Mode, brutal: boolean, names: string[], target: number) => void
 }) {
   const [mode, setMode] = useState<Mode>(store.lastMode)
+  const [brutal, setBrutal] = useState(store.lastBrutal ?? false)
   const [names, setNames] = useState<string[]>(
     store.roster.length >= 2 ? [...store.roster] : ['', ''],
   )
@@ -104,6 +107,20 @@ function Setup({
             </button>
           ))}
         </div>
+        {mode === 'vengeance' ? (
+          <button
+            type="button"
+            aria-pressed={brutal}
+            onClick={() => setBrutal(!brutal)}
+            className={cn(
+              'mt-3 w-full border p-4 text-left transition-colors',
+              brutal ? 'border-frame-accent bg-surface' : 'border-frame hover:border-frame-strong',
+            )}
+          >
+            <span className="block font-heading text-item text-ink">{copy.brutal.name}</span>
+            <span className="mt-1 block text-body text-ink-muted">{copy.brutal.blurb}</span>
+          </button>
+        ) : null}
       </section>
 
       <section aria-labelledby="players-h">
@@ -165,7 +182,7 @@ function Setup({
         <button
           type="button"
           disabled={!canStart}
-          onClick={() => onStart(mode, cleaned, target)}
+          onClick={() => onStart(mode, brutal, cleaned, target)}
           className="btn btn-primary w-full justify-center py-4"
         >
           {canStart ? copy.setup.start : copy.setup.minPlayers}
@@ -355,7 +372,8 @@ function RoundEntry({
     Object.fromEntries(game.players.map((p) => [p.id, emptyEntry()])),
   )
   const vengeance = game.mode === 'vengeance'
-  const deltas = roundDeltas(game.players, entries, game.mode)
+  const brutal = game.brutal === true
+  const deltas = roundDeltas(game.players, entries, game.mode, game.brutal === true)
 
   const patch = (id: string, change: Partial<Entry>) =>
     setEntries((prev) => ({ ...prev, [id]: { ...(prev[id] ?? emptyEntry()), ...change } }))
@@ -392,7 +410,16 @@ function RoundEntry({
                     {copy.entry.bust}
                   </Chip>
                   <Num label={copy.entry.cards} value={e.cards} min={0} disabled={e.busted} onChange={(v) => patch(p.id, { cards: v })} />
-                  <Num label={copy.entry.bonus} value={e.bonus} disabled={e.busted} onChange={(v) => patch(p.id, { bonus: v })} />
+                  {vengeance ? (
+                    <Num label={copy.entry.penalty} value={-e.bonus} min={0} disabled={e.busted} onChange={(v) => patch(p.id, { bonus: -v })} />
+                  ) : (
+                    <Num label={copy.entry.bonus} value={e.bonus} min={0} disabled={e.busted} onChange={(v) => patch(p.id, { bonus: v })} />
+                  )}
+                  {vengeance ? null : (
+                    <Chip on={e.double} disabled={e.busted} onClick={() => patch(p.id, { double: !e.double })}>
+                      {copy.entry.double}
+                    </Chip>
+                  )}
                   <Chip on={e.flip7} disabled={e.busted} onClick={() => patch(p.id, { flip7: !e.flip7, stealFrom: null })}>
                     {copy.entry.flip7}
                   </Chip>
@@ -408,7 +435,7 @@ function RoundEntry({
                   ) : null}
                 </div>
 
-                {vengeance && e.flip7 && !e.busted ? (
+                {vengeance && brutal && e.flip7 && !e.busted ? (
                   <div className="mt-3 flex flex-wrap items-center gap-2">
                     <span className="font-mono text-micro lowercase text-ink-faint">{copy.entry.steal}</span>
                     <Chip on={e.stealFrom === null} onClick={() => patch(p.id, { stealFrom: null })}>

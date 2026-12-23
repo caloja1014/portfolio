@@ -8,6 +8,7 @@ export interface Flip7Copy {
     normal: { name: string; blurb: string }
     vengeance: { name: string; blurb: string }
   }
+  brutal: { name: string; blurb: string }
   setup: {
     mode: string
     players: string
@@ -41,6 +42,8 @@ export interface Flip7Copy {
     bust: string
     cards: string
     bonus: string
+    penalty: string
+    double: string
     halve: string
     zero: string
     flip7: string
@@ -58,8 +61,12 @@ const en: Flip7Copy = {
     normal: { name: 'Normal', blurb: 'Race to the target. Bust and you score zero.' },
     vengeance: {
       name: 'Vengeance',
-      blurb: 'Halve, the Zero, negative rounds, and a Flip 7 that can cost a rival 15.',
+      blurb: '÷2 and minus modifiers, plus The Zero. With a Vengeance expansion deck.',
     },
+  },
+  brutal: {
+    name: 'Brutal',
+    blurb: 'Rounds can go below zero, and a Flip 7 can take 15 from a rival instead.',
   },
   setup: {
     mode: 'Mode',
@@ -94,6 +101,8 @@ const en: Flip7Copy = {
     bust: 'Bust',
     cards: 'Number cards',
     bonus: 'Modifiers',
+    penalty: 'Modifiers (−)',
+    double: '×2',
     halve: '÷2',
     zero: 'The Zero',
     flip7: 'Flip 7',
@@ -111,8 +120,12 @@ const es: Flip7Copy = {
     normal: { name: 'Normal', blurb: 'Carrera a la meta. Si te pasas, sumas cero.' },
     vengeance: {
       name: 'Venganza',
-      blurb: 'Mitad, el Cero, rondas negativas y un Flip 7 que puede costarle 15 a un rival.',
+      blurb: '÷2 y modificadores negativos, más El Cero. Con el mazo With a Vengeance.',
     },
+  },
+  brutal: {
+    name: 'Brutal',
+    blurb: 'Las rondas pueden bajar de cero y un Flip 7 puede quitarle 15 a un rival.',
   },
   setup: {
     mode: 'Modo',
@@ -147,6 +160,8 @@ const es: Flip7Copy = {
     bust: 'Se pasó',
     cards: 'Cartas numéricas',
     bonus: 'Modificadores',
+    penalty: 'Modificadores (−)',
+    double: '×2',
     halve: '÷2',
     zero: 'El Cero',
     flip7: 'Flip 7',

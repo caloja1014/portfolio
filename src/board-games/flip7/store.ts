@@ -7,6 +7,7 @@ export interface Flip7Store {
   /** Names remembered between games, so a rematch is two taps. */
   readonly roster: readonly string[]
   readonly lastMode: Mode
+  readonly lastBrutal?: boolean
   readonly game: Game | null
 }
 
@@ -20,7 +21,12 @@ export function isStore(v: unknown): v is Flip7Store {
   return s.version === 1 && Array.isArray(s.roster) && (s.lastMode === 'normal' || s.lastMode === 'vengeance')
 }
 
-export function newGame(mode: Mode, names: readonly string[], target = DEFAULT_TARGET): Game {
+export function newGame(
+  mode: Mode,
+  brutal: boolean,
+  names: readonly string[],
+  target = DEFAULT_TARGET,
+): Game {
   const players: Player[] = names.map((name, i) => ({ id: `p${i + 1}`, name }))
-  return { mode, target, players, rounds: [] }
+  return { mode, brutal: mode === 'vengeance' && brutal, target, players, rounds: [] }
 }
